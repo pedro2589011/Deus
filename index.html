@@ -1,0 +1,2177 @@
+<!DOCTYPE html>
+<html lang="pt" id="htmlRoot">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gloria Dei — A Palavra de Deus para o Mundo</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Cinzel:wght@400;600;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold:#E8A930; --gold2:#F5C842; --gold3:#C8891A; --gold-dim:#7a5a15;
+  --crimson:#7B0D1E; --crimson2:#A01020; --crimson3:#D42030;
+  --deep:#03020a; --deep2:#080614; --deep3:#0e0a1e; --deep4:#150f28;
+  --deep5:#1c1535; --panel:#120e22; --panel2:#1a1530;
+  --text:#e8d8b8; --text2:#c8b898; --text3:#a09070; --text4:#706050;
+  --ivory:#fdf4e0; --ivory2:#f5e8c0; --ivory3:#e8d8a8;
+  --dawn:#f09050; --dusk:#8060c0; --sky:#4080c0; --moon:#b8c8e8;
+  --green:#2a6040; --green2:#3a8058;
+  --day-accent:#f0a030; --night-accent:#6080c0;
+  --r: 0.4rem;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--deep);color:var(--text);
+  font-family:'Cormorant Garamond',Georgia,serif;
+  min-height:100vh;overflow-x:hidden;font-size:18px;
+}
+body.day-mode{
+  --deep:#0a0500; --deep2:#120a04; --deep3:#1a1008; --deep4:#22160a;
+  --panel:#1a1208; --panel2:#221a0e; --night-accent:#f09030;
+}
+::selection{background:rgba(232,169,48,0.3);color:var(--ivory);}
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:var(--deep);}
+::-webkit-scrollbar-thumb{background:rgba(232,169,48,0.3);border-radius:3px;}
+
+/* === CANVAS BACKGROUND === */
+#cosmosCanvas{position:fixed;inset:0;z-index:0;pointer-events:none;}
+
+/* === GRAIN === */
+body::after{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:9998;opacity:0.4;
+}
+
+/* === NAV === */
+#mainNav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  background:rgba(3,2,10,0.92);backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(232,169,48,0.15);
+  padding:0.7rem 1.5rem;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  flex-wrap:wrap;transition:all 0.4s;
+}
+.nav-brand{
+  font-family:'Cinzel Decorative',serif;font-size:1.1rem;
+  background:linear-gradient(135deg,var(--gold),var(--gold2),var(--gold3));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;letter-spacing:0.05em;white-space:nowrap;
+}
+.nav-links{display:flex;gap:0.2rem;flex-wrap:wrap;}
+.nav-links a{
+  color:var(--text3);text-decoration:none;font-size:0.78rem;
+  padding:0.35rem 0.75rem;border:1px solid transparent;
+  border-radius:2px;letter-spacing:0.1em;text-transform:uppercase;
+  font-family:'Cinzel',serif;transition:all 0.25s;
+}
+.nav-links a:hover{color:var(--gold);border-color:rgba(232,169,48,0.35);background:rgba(232,169,48,0.06);}
+.lang-btn{
+  background:rgba(232,169,48,0.08);border:1px solid rgba(232,169,48,0.3);
+  color:var(--gold);padding:0.35rem 1rem;border-radius:2px;
+  font-size:0.78rem;cursor:pointer;letter-spacing:0.1em;
+  font-family:'Cinzel',serif;transition:all 0.2s;
+}
+.lang-btn:hover{background:rgba(232,169,48,0.15);}
+
+/* === HERO === */
+#hero{
+  position:relative;min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;
+  justify-content:center;text-align:center;
+  padding:7rem 2rem 4rem;z-index:1;overflow:hidden;
+}
+.hero-rays{
+  position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:200%;height:100%;
+  background:conic-gradient(from 270deg at 50% -10%,
+    rgba(232,169,48,0.04) 0deg 4deg,transparent 4deg 10deg,
+    rgba(232,169,48,0.03) 10deg 14deg,transparent 14deg 20deg,
+    rgba(232,169,48,0.04) 20deg 24deg,transparent 24deg 360deg);
+  animation:rotateRays 180s linear infinite;pointer-events:none;
+}
+@keyframes rotateRays{to{transform:translateX(-50%) rotate(360deg);}}
+.hero-glow{
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-60%);
+  width:60vw;height:60vw;max-width:700px;max-height:700px;
+  background:radial-gradient(ellipse,rgba(232,169,48,0.07) 0%,transparent 70%);
+  pointer-events:none;animation:glowBreathe 6s ease-in-out infinite;
+}
+@keyframes glowBreathe{
+  0%,100%{opacity:0.6;transform:translate(-50%,-60%) scale(1);}
+  50%{opacity:1;transform:translate(-50%,-60%) scale(1.1);}
+}
+.hero-cross{
+  font-size:clamp(2.5rem,7vw,5rem);
+  background:linear-gradient(180deg,var(--gold2),var(--gold),var(--gold3));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+  filter:drop-shadow(0 0 30px rgba(232,169,48,0.5));
+  animation:crossPulse 4s ease-in-out infinite;
+  display:block;margin-bottom:1.5rem;z-index:2;position:relative;
+}
+@keyframes crossPulse{
+  0%,100%{filter:drop-shadow(0 0 20px rgba(232,169,48,0.4));}
+  50%{filter:drop-shadow(0 0 60px rgba(232,169,48,0.9)) drop-shadow(0 0 120px rgba(232,169,48,0.3));}
+}
+.hero-title{
+  font-family:'Cinzel Decorative',serif;
+  font-size:clamp(1.8rem,5.5vw,4.5rem);font-weight:900;
+  line-height:1.1;letter-spacing:0.03em;
+  background:linear-gradient(135deg,#E8A930 0%,#F5C842 35%,#E8A930 55%,#C8891A 80%,#E8A930 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;animation:fadeUp 1.2s ease both;
+  position:relative;z-index:2;
+}
+.hero-subtitle{
+  font-family:'Cinzel',serif;font-size:clamp(0.8rem,2vw,1.1rem);
+  color:var(--text2);letter-spacing:0.3em;text-transform:uppercase;
+  margin-top:0.8rem;animation:fadeUp 1.4s ease both;
+  position:relative;z-index:2;
+}
+.hero-verse{
+  max-width:750px;margin:2.5rem auto 0;padding:1.5rem 2.5rem;
+  border:1px solid rgba(232,169,48,0.25);border-left:4px solid var(--gold);
+  background:rgba(232,169,48,0.04);backdrop-filter:blur(4px);
+  font-style:italic;font-size:clamp(1rem,2vw,1.3rem);
+  color:var(--ivory2);line-height:1.8;
+  animation:fadeUp 1.6s ease both;position:relative;z-index:2;
+}
+.hero-verse cite{
+  display:block;text-align:right;color:var(--gold);
+  font-style:normal;font-size:0.85rem;margin-top:0.6rem;letter-spacing:0.12em;
+}
+.hero-verse::before{
+  content:'"';font-size:6rem;color:var(--gold);opacity:0.12;
+  position:absolute;top:-1.5rem;left:0.8rem;
+  font-family:'Cormorant Garamond',serif;line-height:1;pointer-events:none;
+}
+.hero-langs{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:0.4rem;
+  margin-top:2rem;animation:fadeUp 1.8s ease both;
+  position:relative;z-index:2;
+}
+.lang-flag-btn{
+  background:rgba(232,169,48,0.06);border:1px solid rgba(232,169,48,0.2);
+  color:var(--text3);padding:0.3rem 0.7rem;border-radius:2px;
+  font-size:0.78rem;cursor:pointer;transition:all 0.2s;
+  font-family:'Cinzel',serif;letter-spacing:0.05em;
+}
+.lang-flag-btn:hover,.lang-flag-btn.active{
+  background:rgba(232,169,48,0.15);color:var(--gold);
+  border-color:rgba(232,169,48,0.5);
+}
+.scroll-cta{
+  position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:0.4rem;
+  color:var(--text4);font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;
+  animation:scrollBounce 2.5s ease-in-out infinite;z-index:2;
+}
+@keyframes scrollBounce{
+  0%,100%{transform:translateX(-50%) translateY(0);}
+  50%{transform:translateX(-50%) translateY(10px);}
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(35px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* === PERIOD BAR === */
+#periodBar{
+  position:sticky;top:64px;z-index:400;
+  background:rgba(8,6,20,0.96);backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(232,169,48,0.12);
+  padding:0.6rem 2rem;
+  display:flex;align-items:center;justify-content:center;gap:2rem;flex-wrap:wrap;
+}
+.period-item{
+  display:flex;align-items:center;gap:0.6rem;
+  font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;
+  font-family:'Cinzel',serif;color:var(--text4);transition:color 0.5s;
+}
+.period-item.active{color:var(--gold);}
+.period-dot{
+  width:7px;height:7px;border-radius:50%;background:var(--text4);
+  transition:all 0.5s;flex-shrink:0;
+}
+.period-dot.active{
+  background:var(--gold);
+  box-shadow:0 0 8px rgba(232,169,48,0.9),0 0 20px rgba(232,169,48,0.4);
+  animation:dotPulse 2s ease-in-out infinite;
+}
+@keyframes dotPulse{
+  0%,100%{box-shadow:0 0 8px rgba(232,169,48,0.9);}
+  50%{box-shadow:0 0 18px rgba(232,169,48,1),0 0 40px rgba(232,169,48,0.5);}
+}
+#clockLive{font-size:0.78rem;color:var(--text3);font-family:'Cinzel',serif;letter-spacing:0.1em;}
+
+/* === SECTIONS === */
+.section{padding:5rem 2rem;max-width:1180px;margin:0 auto;position:relative;z-index:1;}
+.section-header{margin-bottom:3rem;}
+.section-tag{
+  font-family:'Cinzel',serif;font-size:0.72rem;
+  letter-spacing:0.3em;text-transform:uppercase;
+  color:var(--gold3);margin-bottom:0.6rem;display:block;
+}
+.section-title{
+  font-family:'Cinzel Decorative',serif;
+  font-size:clamp(1.3rem,3vw,2.2rem);
+  color:var(--gold);letter-spacing:0.04em;line-height:1.2;
+}
+.section-sub{
+  color:var(--text3);font-style:italic;
+  font-size:1.05rem;margin-top:0.5rem;line-height:1.6;
+}
+.divider{
+  display:flex;align-items:center;gap:1.2rem;margin:0.8rem 0 2.5rem;
+}
+.divider span{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(232,169,48,0.3),transparent);}
+.divider i{color:var(--gold);font-size:0.65rem;font-style:normal;}
+
+/* === LIVE BLOCK === */
+#liveBlock{
+  background:linear-gradient(135deg,rgba(123,13,30,0.12),rgba(3,2,10,0.95));
+  border:1px solid rgba(123,13,30,0.4);border-radius:4px;
+  padding:3rem 2.5rem;text-align:center;position:relative;overflow:hidden;
+  margin-bottom:0;
+}
+#liveBlock::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 70% 60% at 50% 40%,rgba(232,169,48,0.05),transparent);
+}
+.live-badge{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  background:rgba(180,20,30,0.25);border:1px solid rgba(220,50,50,0.5);
+  color:#ff7070;padding:0.35rem 1.1rem;border-radius:2px;
+  font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;
+  font-family:'Cinzel',serif;margin-bottom:1.4rem;
+}
+.live-dot{
+  width:8px;height:8px;border-radius:50%;background:#ff4444;
+  animation:blinkDot 1s ease-in-out infinite;
+}
+@keyframes blinkDot{0%,100%{opacity:1;}50%{opacity:0.1;}}
+.live-title{
+  font-family:'Cinzel Decorative',serif;
+  font-size:clamp(1.2rem,3vw,2.2rem);
+  color:var(--gold);margin-bottom:0.6rem;position:relative;z-index:1;
+}
+.live-ref{
+  color:var(--text3);font-style:italic;font-size:1.1rem;
+  margin-bottom:2.2rem;position:relative;z-index:1;line-height:1.6;
+}
+.main-player-wrap{
+  max-width:640px;margin:0 auto;
+  background:rgba(0,0,0,0.45);border:1px solid rgba(232,169,48,0.18);
+  border-radius:4px;padding:1.8rem 1.5rem;position:relative;z-index:1;
+}
+.main-waveform{
+  display:flex;align-items:center;justify-content:center;
+  gap:3px;height:64px;margin-bottom:1.2rem;
+}
+.mwb{
+  width:4px;background:var(--gold);border-radius:2px;opacity:0.5;
+  animation:mwbAnim var(--d,1.2s) ease-in-out infinite var(--del,0s);
+  animation-play-state:paused;
+}
+.mwb.play{animation-play-state:running;opacity:1;}
+@keyframes mwbAnim{0%,100%{height:4px;}50%{height:var(--h,20px);}}
+.main-controls{
+  display:flex;align-items:center;justify-content:center;gap:1.2rem;flex-wrap:wrap;
+}
+.big-play{
+  width:68px;height:68px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),var(--gold3));
+  border:none;cursor:pointer;font-size:1.6rem;color:var(--deep);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 40px rgba(232,169,48,0.35);transition:all 0.3s;
+  flex-shrink:0;
+}
+.big-play:hover{transform:scale(1.07);box-shadow:0 0 70px rgba(232,169,48,0.6);}
+.big-play.playing{animation:bigPlayPulse 2s ease-in-out infinite;}
+@keyframes bigPlayPulse{
+  0%,100%{box-shadow:0 0 40px rgba(232,169,48,0.35);}
+  50%{box-shadow:0 0 90px rgba(232,169,48,0.8),0 0 150px rgba(232,169,48,0.3);}
+}
+.vol-wrap{display:flex;align-items:center;gap:0.5rem;}
+.vol-range{
+  -webkit-appearance:none;appearance:none;
+  width:90px;height:4px;
+  background:rgba(232,169,48,0.2);border-radius:2px;outline:none;cursor:pointer;
+}
+.vol-range::-webkit-slider-thumb{
+  -webkit-appearance:none;width:14px;height:14px;
+  border-radius:50%;background:var(--gold);cursor:pointer;
+}
+.prog-wrap{margin-top:1rem;cursor:pointer;}
+.prog-track{
+  width:100%;height:5px;background:rgba(232,169,48,0.1);
+  border-radius:3px;overflow:hidden;
+}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--gold3),var(--gold2));width:0%;transition:width 0.3s;}
+.timer-txt{font-size:0.78rem;color:var(--text3);font-family:'Cinzel',serif;letter-spacing:0.1em;margin-top:0.4rem;text-align:right;}
+
+/* === SERMON CARDS === */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:1.6rem;}
+.scard{
+  background:linear-gradient(145deg,var(--panel),var(--panel2));
+  border:1px solid rgba(232,169,48,0.1);border-radius:4px;
+  overflow:hidden;transition:all 0.4s;cursor:pointer;position:relative;
+}
+.scard::after{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--crimson),var(--gold),var(--crimson));
+  opacity:0;transition:opacity 0.35s;
+}
+.scard:hover::after{opacity:1;}
+.scard:hover{transform:translateY(-5px);border-color:rgba(232,169,48,0.3);box-shadow:0 24px 70px rgba(0,0,0,0.6),0 0 40px rgba(232,169,48,0.04);}
+.scard-top{padding:1.4rem 1.4rem 0.4rem;display:flex;justify-content:space-between;align-items:flex-start;gap:0.8rem;}
+.scard-meta{font-size:0.72rem;color:var(--gold3);letter-spacing:0.1em;text-transform:uppercase;font-family:'Cinzel',serif;}
+.badge{
+  font-size:0.65rem;text-transform:uppercase;letter-spacing:0.12em;
+  padding:0.25rem 0.7rem;border-radius:2px;white-space:nowrap;flex-shrink:0;
+  font-family:'Cinzel',serif;
+}
+.badge-day{background:rgba(240,144,80,0.12);border:1px solid rgba(240,144,80,0.35);color:var(--dawn);}
+.badge-night{background:rgba(96,120,192,0.12);border:1px solid rgba(96,120,192,0.35);color:var(--moon);}
+.scard-title{
+  font-family:'Cormorant Garamond',serif;font-weight:700;
+  font-size:1.25rem;color:var(--ivory);padding:0.5rem 1.4rem;line-height:1.4;
+}
+.scard-verse{
+  font-style:italic;font-size:0.9rem;color:var(--text3);
+  padding:0.4rem 1.4rem;margin:0 1.4rem;
+  border-left:2px solid rgba(232,169,48,0.25);line-height:1.6;
+}
+.mini-player{margin:1rem 1.4rem 0;background:rgba(0,0,0,0.3);border:1px solid rgba(232,169,48,0.08);border-radius:3px;padding:0.9rem;}
+.mini-controls{display:flex;align-items:center;gap:0.7rem;margin-bottom:0.6rem;}
+.mini-play{
+  width:36px;height:36px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,var(--gold),var(--gold3));
+  border:none;cursor:pointer;color:var(--deep);font-size:0.9rem;
+  display:flex;align-items:center;justify-content:center;transition:all 0.2s;
+}
+.mini-play:hover{transform:scale(1.1);box-shadow:0 0 20px rgba(232,169,48,0.5);}
+.mini-play.playing{animation:miniPulse 1.5s ease-in-out infinite;}
+@keyframes miniPulse{0%,100%{box-shadow:0 0 10px rgba(232,169,48,0.4);}50%{box-shadow:0 0 30px rgba(232,169,48,0.9);}}
+.mini-info{flex:1;min-width:0;}
+.mini-label{font-size:0.72rem;color:var(--gold3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:'Cinzel',serif;}
+.mini-prog{width:100%;height:3px;background:rgba(232,169,48,0.1);border-radius:2px;cursor:pointer;overflow:hidden;margin-top:0.3rem;}
+.mini-prog-fill{height:100%;background:linear-gradient(90deg,var(--gold3),var(--gold2));width:0%;transition:width 0.3s;}
+.mini-timer{font-size:0.68rem;color:var(--text4);font-family:'Cinzel',serif;}
+.mini-wave{display:flex;align-items:center;gap:2px;height:20px;}
+.mib{flex:1;background:rgba(232,169,48,0.25);border-radius:1px;
+  animation:mibAnim var(--d,1s) ease-in-out infinite var(--del,0s);animation-play-state:paused;}
+.mib.play{animation-play-state:running;background:rgba(232,169,48,0.7);}
+@keyframes mibAnim{0%,100%{height:2px;}50%{height:var(--h,10px);}}
+.scard-footer{
+  padding:0.9rem 1.4rem;border-top:1px solid rgba(232,169,48,0.07);
+  display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;
+  margin-top:1rem;
+}
+.btns-row{display:flex;gap:0.4rem;}
+.xbtn{
+  background:none;border:1px solid rgba(232,169,48,0.18);
+  color:var(--text3);padding:0.28rem 0.75rem;font-size:0.68rem;
+  border-radius:2px;cursor:pointer;letter-spacing:0.08em;text-transform:uppercase;
+  font-family:'Cinzel',serif;transition:all 0.2s;display:flex;align-items:center;gap:0.3rem;
+}
+.xbtn:hover{background:rgba(232,169,48,0.1);color:var(--gold);border-color:rgba(232,169,48,0.45);}
+.cmt-count{font-size:0.72rem;color:var(--text4);}
+
+/* === THEOLOGY CARDS === */
+.theo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem;}
+.theo-card{
+  background:linear-gradient(145deg,var(--panel),var(--panel2));
+  border:1px solid rgba(232,169,48,0.1);border-radius:4px;
+  padding:2rem;position:relative;overflow:hidden;transition:all 0.3s;
+}
+.theo-card::before{
+  content:'';position:absolute;bottom:-30px;right:-30px;
+  width:120px;height:120px;
+  border-radius:50%;
+  background:radial-gradient(ellipse,rgba(232,169,48,0.06),transparent);
+  transition:all 0.4s;
+}
+.theo-card:hover::before{transform:scale(1.6);}
+.theo-card:hover{border-color:rgba(232,169,48,0.25);transform:translateY(-3px);}
+.theo-icon{font-size:2.5rem;display:block;margin-bottom:1rem;}
+.theo-title{
+  font-family:'Cinzel',serif;font-size:1rem;
+  color:var(--gold);margin-bottom:0.7rem;letter-spacing:0.05em;
+}
+.theo-text{
+  color:var(--text2);font-size:1rem;line-height:1.8;
+}
+.theo-fact{
+  margin-top:1rem;padding:0.8rem 1rem;
+  background:rgba(232,169,48,0.05);border-left:3px solid rgba(232,169,48,0.35);
+  font-size:0.92rem;color:var(--ivory3);font-style:italic;line-height:1.6;
+}
+.theo-expand{
+  margin-top:1rem;background:none;border:1px solid rgba(232,169,48,0.2);
+  color:var(--gold3);padding:0.4rem 1rem;border-radius:2px;cursor:pointer;
+  font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;
+  font-family:'Cinzel',serif;transition:all 0.2s;width:100%;
+}
+.theo-expand:hover{background:rgba(232,169,48,0.08);color:var(--gold);}
+.theo-detail{
+  max-height:0;overflow:hidden;transition:max-height 0.5s ease;
+}
+.theo-detail.open{max-height:600px;}
+.theo-detail-inner{
+  padding-top:1rem;color:var(--text2);font-size:0.96rem;line-height:1.9;
+}
+.theo-detail-inner p{margin-bottom:0.8rem;}
+.theo-detail-inner strong{color:var(--gold3);}
+
+/* === BIG FEATURE SECTIONS === */
+.feature-block{
+  background:linear-gradient(145deg,var(--panel),var(--panel2));
+  border:1px solid rgba(232,169,48,0.12);border-radius:4px;
+  padding:3rem;margin-bottom:1.5rem;position:relative;overflow:hidden;
+}
+.feature-block::after{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  opacity:0.4;
+}
+.feature-number{
+  font-family:'Cinzel Decorative',serif;
+  font-size:5rem;color:rgba(232,169,48,0.06);
+  position:absolute;top:-1rem;right:1.5rem;
+  line-height:1;pointer-events:none;user-select:none;
+}
+.feature-title{
+  font-family:'Cinzel',serif;font-size:1.4rem;
+  color:var(--gold);margin-bottom:1rem;letter-spacing:0.05em;
+}
+.feature-text{
+  color:var(--text);font-size:1.05rem;line-height:1.95;
+}
+.feature-text p{margin-bottom:1rem;}
+.feature-text strong{color:var(--ivory2);}
+.feature-text em{color:var(--gold3);}
+.quote-block{
+  margin:1.5rem 0;padding:1.2rem 1.8rem;
+  border-left:4px solid var(--gold);
+  background:rgba(232,169,48,0.04);
+  font-style:italic;font-size:1.08rem;color:var(--ivory2);
+  line-height:1.8;
+}
+.quote-block cite{
+  display:block;margin-top:0.5rem;font-style:normal;
+  color:var(--gold3);font-size:0.82rem;letter-spacing:0.1em;
+  text-align:right;font-family:'Cinzel',serif;
+}
+.proof-badge{
+  display:inline-block;background:rgba(232,169,48,0.1);
+  border:1px solid rgba(232,169,48,0.3);color:var(--gold);
+  padding:0.2rem 0.8rem;border-radius:2px;font-size:0.72rem;
+  font-family:'Cinzel',serif;letter-spacing:0.1em;margin:0.3rem 0.2rem;
+  text-transform:uppercase;
+}
+.fact-list{list-style:none;margin:1rem 0;}
+.fact-list li{
+  padding:0.6rem 0 0.6rem 2rem;position:relative;
+  border-bottom:1px solid rgba(232,169,48,0.06);
+  color:var(--text);font-size:1rem;line-height:1.7;
+}
+.fact-list li::before{
+  content:'✦';position:absolute;left:0;top:0.6rem;
+  color:var(--gold);font-size:0.7rem;
+}
+
+/* === RELIGIONS TABLE === */
+.rel-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.2rem;}
+.rel-card{
+  background:var(--panel);border:1px solid rgba(232,169,48,0.1);
+  border-radius:4px;padding:1.5rem;transition:all 0.3s;
+}
+.rel-card:hover{border-color:rgba(232,169,48,0.3);background:var(--panel2);}
+.rel-icon{font-size:2rem;display:block;margin-bottom:0.8rem;}
+.rel-name{font-family:'Cinzel',serif;font-size:0.95rem;color:var(--gold);margin-bottom:0.5rem;letter-spacing:0.05em;}
+.rel-text{font-size:0.92rem;color:var(--text3);line-height:1.7;}
+.rel-bridge{
+  margin-top:0.8rem;padding:0.6rem;background:rgba(232,169,48,0.04);
+  border-left:2px solid rgba(232,169,48,0.3);font-size:0.85rem;
+  color:var(--text2);font-style:italic;line-height:1.6;
+}
+
+/* === YOUTH SECTION === */
+.youth-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.4rem;}
+.youth-card{
+  background:linear-gradient(145deg,var(--panel),var(--panel2));
+  border:1px solid rgba(232,169,48,0.1);border-radius:4px;
+  padding:1.8rem;transition:all 0.3s;
+}
+.youth-card:hover{border-color:rgba(232,169,48,0.3);transform:translateY(-3px);}
+.youth-emoji{font-size:2.2rem;display:block;margin-bottom:0.9rem;}
+.youth-title{font-family:'Cinzel',serif;font-size:1rem;color:var(--gold);margin-bottom:0.6rem;}
+.youth-text{font-size:0.98rem;color:var(--text2);line-height:1.8;}
+
+/* === BOOKS GRID === */
+.books-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:0.7rem;}
+.book-card{
+  background:var(--panel);border:1px solid rgba(232,169,48,0.08);
+  border-radius:3px;padding:0.9rem 0.7rem;text-align:center;
+  cursor:pointer;transition:all 0.25s;
+}
+.book-card:hover{background:rgba(232,169,48,0.08);border-color:rgba(232,169,48,0.35);transform:translateY(-2px);}
+.book-abbr{font-family:'Cinzel Decorative',serif;font-size:1.3rem;color:var(--gold);display:block;line-height:1.2;}
+.book-name{font-size:0.7rem;color:var(--text4);margin-top:0.25rem;text-transform:uppercase;letter-spacing:0.07em;}
+.book-testament{font-size:0.6rem;color:var(--gold-dim);margin-top:0.1rem;letter-spacing:0.05em;}
+
+/* === SCHEDULE === */
+.sched-table{width:100%;border-collapse:collapse;}
+.sched-table th{
+  background:rgba(232,169,48,0.08);border:1px solid rgba(232,169,48,0.15);
+  padding:0.8rem 1.1rem;font-family:'Cinzel',serif;font-size:0.75rem;
+  color:var(--gold);letter-spacing:0.1em;text-align:left;
+}
+.sched-table td{
+  border:1px solid rgba(232,169,48,0.08);padding:0.8rem 1.1rem;
+  font-size:0.95rem;color:var(--text);transition:background 0.2s;
+}
+.sched-table tr:hover td{background:rgba(232,169,48,0.03);}
+.sched-active td{background:rgba(232,169,48,0.07)!important;color:var(--ivory)!important;}
+
+/* === COMMUNITY === */
+.community-wrap{
+  background:var(--panel);border:1px solid rgba(232,169,48,0.1);
+  border-radius:4px;padding:2.5rem;
+}
+.form-row{margin-bottom:1rem;}
+.xinput{
+  width:100%;background:rgba(0,0,0,0.35);
+  border:1px solid rgba(232,169,48,0.18);border-radius:3px;
+  color:var(--text);font-family:'Cormorant Garamond',serif;
+  font-size:1rem;padding:0.75rem 1rem;outline:none;
+  transition:border-color 0.3s;
+}
+.xinput:focus{border-color:rgba(232,169,48,0.5);}
+.xinput::placeholder{color:var(--text4);font-style:italic;}
+textarea.xinput{resize:vertical;min-height:110px;}
+.submit-cta{
+  background:linear-gradient(135deg,var(--gold3),var(--gold-dim));
+  border:none;color:var(--deep);
+  font-family:'Cinzel',serif;font-size:0.82rem;
+  letter-spacing:0.1em;padding:0.85rem 2.2rem;
+  cursor:pointer;border-radius:2px;margin-top:0.8rem;transition:all 0.2s;
+}
+.submit-cta:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(232,169,48,0.25);}
+.cmts-list{display:flex;flex-direction:column;gap:1.2rem;margin-top:2rem;}
+.cmt-item{
+  background:rgba(0,0,0,0.25);border-left:3px solid rgba(232,169,48,0.25);
+  padding:1rem 1.3rem;border-radius:0 3px 3px 0;
+  animation:slideIn 0.4s ease;
+}
+@keyframes slideIn{from{opacity:0;transform:translateX(-12px);}to{opacity:1;transform:translateX(0);}}
+.cmt-head{display:flex;align-items:center;justify-content:space-between;gap:0.5rem;margin-bottom:0.4rem;flex-wrap:wrap;}
+.cmt-name{font-size:0.78rem;color:var(--gold);font-family:'Cinzel',serif;letter-spacing:0.08em;}
+.cmt-lang{font-size:0.65rem;color:var(--text4);}
+.cmt-text{color:var(--text);font-size:1rem;line-height:1.7;}
+.cmt-time{font-size:0.7rem;color:var(--text4);margin-top:0.4rem;}
+.like-btn{
+  background:none;border:1px solid rgba(232,169,48,0.15);
+  color:var(--text4);padding:0.2rem 0.5rem;border-radius:2px;
+  font-size:0.7rem;cursor:pointer;transition:all 0.2s;font-family:'Cinzel',serif;
+}
+.like-btn:hover{color:var(--gold);border-color:rgba(232,169,48,0.4);}
+
+/* === MODAL === */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,0.88);
+  backdrop-filter:blur(10px);z-index:900;
+  display:flex;align-items:center;justify-content:center;padding:2rem;
+  opacity:0;visibility:hidden;transition:all 0.35s;
+}
+.modal-overlay.on{opacity:1;visibility:visible;}
+.modal-box{
+  background:linear-gradient(145deg,var(--deep3),var(--deep4));
+  border:1px solid rgba(232,169,48,0.25);border-radius:4px;
+  padding:3rem 2.5rem;max-width:780px;width:100%;
+  max-height:88vh;overflow-y:auto;position:relative;
+  transform:translateY(24px);transition:transform 0.35s;
+}
+.modal-overlay.on .modal-box{transform:translateY(0);}
+.modal-close{
+  position:absolute;top:1rem;right:1rem;
+  background:none;border:1px solid rgba(232,169,48,0.25);
+  color:var(--gold);width:34px;height:34px;border-radius:50%;
+  cursor:pointer;font-size:1.3rem;display:flex;align-items:center;
+  justify-content:center;transition:all 0.2s;
+}
+.modal-close:hover{background:rgba(232,169,48,0.1);}
+.modal-sermon-meta{font-size:0.75rem;color:var(--gold3);font-family:'Cinzel',serif;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:0.5rem;}
+.modal-sermon-title{
+  font-family:'Cormorant Garamond',serif;font-weight:700;
+  font-size:clamp(1.5rem,3vw,2.2rem);color:var(--ivory);line-height:1.3;margin-bottom:1.2rem;
+}
+.modal-body{color:var(--text);font-size:1.05rem;line-height:1.95;}
+.modal-body p{margin-bottom:1rem;}
+.modal-body strong{color:var(--ivory2);}
+.modal-body em{color:var(--gold3);}
+.modal-actions{margin-top:1.8rem;display:flex;gap:0.8rem;flex-wrap:wrap;}
+
+/* === LANGUAGE MODAL === */
+.lang-modal{
+  position:fixed;inset:0;background:rgba(0,0,0,0.85);
+  backdrop-filter:blur(10px);z-index:800;
+  display:flex;align-items:center;justify-content:center;padding:2rem;
+  opacity:0;visibility:hidden;transition:all 0.3s;
+}
+.lang-modal.on{opacity:1;visibility:visible;}
+.lang-box{
+  background:var(--deep3);border:1px solid rgba(232,169,48,0.2);
+  border-radius:4px;padding:2rem;max-width:700px;width:100%;
+  max-height:80vh;overflow-y:auto;
+}
+.lang-grid-modal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0.6rem;margin-top:1.5rem;}
+.lang-opt{
+  background:rgba(232,169,48,0.04);border:1px solid rgba(232,169,48,0.15);
+  color:var(--text2);padding:0.7rem 0.8rem;border-radius:3px;cursor:pointer;
+  text-align:left;transition:all 0.2s;display:flex;align-items:center;gap:0.5rem;
+}
+.lang-opt:hover,.lang-opt.sel{background:rgba(232,169,48,0.12);color:var(--gold);border-color:rgba(232,169,48,0.4);}
+.lang-opt .flag{font-size:1.2rem;}
+.lang-opt .lname{font-size:0.82rem;font-family:'Cinzel',serif;letter-spacing:0.04em;}
+
+/* === TOAST === */
+.toast{
+  position:fixed;bottom:2rem;right:2rem;
+  background:var(--panel2);border:1px solid rgba(232,169,48,0.35);
+  color:var(--gold);padding:0.85rem 1.6rem;border-radius:3px;
+  font-size:0.88rem;z-index:999;
+  transform:translateY(120px);opacity:0;transition:all 0.4s;
+  box-shadow:0 12px 50px rgba(0,0,0,0.6);font-family:'Cinzel',serif;
+  letter-spacing:0.05em;
+}
+.toast.on{transform:translateY(0);opacity:1;}
+
+/* === FOOTER === */
+footer{
+  background:var(--deep2);border-top:1px solid rgba(232,169,48,0.12);
+  padding:4rem 2rem;text-align:center;position:relative;z-index:1;
+}
+.footer-cross{
+  font-size:2.5rem;
+  background:linear-gradient(180deg,var(--gold2),var(--gold3));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;display:block;margin-bottom:1rem;opacity:0.6;
+}
+.footer-verse{color:var(--text3);font-style:italic;font-size:1.1rem;margin-bottom:0.5rem;line-height:1.6;}
+.footer-copy{font-size:0.75rem;color:var(--text4);letter-spacing:0.12em;margin-top:1rem;}
+
+/* === RESPONSIVE === */
+@media(max-width:680px){
+  .section{padding:3.5rem 1rem;}
+  .cards-grid{grid-template-columns:1fr;}
+  .theo-grid{grid-template-columns:1fr;}
+  .books-grid{grid-template-columns:repeat(auto-fill,minmax(100px,1fr));}
+  #mainNav{padding:0.5rem 0.8rem;}
+  .nav-links a{padding:0.25rem 0.45rem;font-size:0.68rem;}
+  .feature-block{padding:2rem 1.2rem;}
+  .community-wrap{padding:1.5rem;}
+  .modal-box{padding:2rem 1.5rem;}
+  #liveBlock{padding:2rem 1.2rem;}
+}
+</style>
+</head>
+<body>
+<canvas id="cosmosCanvas"></canvas>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <div class="nav-brand">✞ Gloria Dei</div>
+  <div class="nav-links">
+    <a href="#sermons" data-t="nav_sermons">Pregações</a>
+    <a href="#theology" data-t="nav_theology">Teologia</a>
+    <a href="#life" data-t="nav_life">Vida&Fé</a>
+    <a href="#youth" data-t="nav_youth">Juventude</a>
+    <a href="#religions" data-t="nav_religions">Religiões</a>
+    <a href="#bible" data-t="nav_bible">Bíblia</a>
+    <a href="#community" data-t="nav_community">Comunidade</a>
+  </div>
+  <button class="lang-btn" onclick="openLangModal()">🌐 <span id="curLangName">Português</span></button>
+</nav>
+
+<!-- PERIOD BAR -->
+<div id="periodBar">
+  <div class="period-item" id="pDay"><div class="period-dot" id="pdotDay"></div><span data-t="period_day">☀️ Período Diurno (06h–18h)</span></div>
+  <div class="period-item" id="pNight"><div class="period-dot" id="pdotNight"></div><span data-t="period_night">🌙 Período Noturno (18h–06h)</span></div>
+  <span id="clockLive"></span>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-rays"></div>
+  <div class="hero-glow"></div>
+  <span class="hero-cross">✞</span>
+  <h1 class="hero-title" data-t="hero_title">Gloria Dei — A Palavra de Deus para o Mundo</h1>
+  <p class="hero-subtitle" data-t="hero_sub">Pregações Diárias · Teologia Profunda · Todas as Línguas</p>
+  <blockquote class="hero-verse">
+    <span id="heroVerseText">"Porque Deus amou o mundo de tal maneira que deu o seu Filho unigênito, para que todo aquele que nele crê não pereça, mas tenha a vida eterna."</span>
+    <cite id="heroVerseCite">— João 3:16</cite>
+  </blockquote>
+  <div class="hero-langs" id="heroLangs"></div>
+  <div class="scroll-cta">▼ <span data-t="scroll_cta">Descer para a Palavra</span></div>
+</section>
+
+<!-- LIVE -->
+<div style="position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:2.5rem 2rem 0;">
+  <div id="liveBlock">
+    <div class="live-badge"><div class="live-dot"></div><span id="liveLabel">🔴 AO VIVO — Pregação Diurna</span></div>
+    <div class="live-title" id="liveSTitle" data-t="live_title">Deus É Luz: A Revelação do Eterno</div>
+    <div class="live-ref" id="liveSRef">"Eu sou a luz do mundo; quem me segue não andará em trevas, mas terá a luz da vida." — João 8:12</div>
+    <div class="main-player-wrap">
+      <div class="main-waveform" id="mainWF"></div>
+      <div class="main-controls">
+        <div class="vol-wrap"><span style="color:var(--text4);font-size:0.8rem;">🔇</span><input type="range" class="vol-range" min="0" max="100" value="75" id="mainVol"><span style="color:var(--text4);font-size:0.8rem;">🔊</span></div>
+        <button class="big-play" id="bigPlay" onclick="toggleMain()">▶</button>
+        <span style="font-size:0.78rem;color:var(--text3);font-family:'Cinzel',serif;" id="mainTimerLbl">0:00 / 45:00</span>
+      </div>
+      <div class="prog-wrap" onclick="seekMain(event)">
+        <div class="prog-track"><div class="prog-fill" id="mainProgFill"></div></div>
+        <div class="timer-txt" id="mainTimerTxt">0:00 / 45:00</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DAY SERMONS -->
+<section class="section" id="sermons">
+  <div class="section-header">
+    <span class="section-tag" data-t="tag_daily">Pregações Diárias</span>
+    <div class="section-title">☀️ <span data-t="section_day_title">Pregações do Período Diurno</span></div>
+    <div class="section-sub" data-t="section_day_sub">Quatro mensagens profundas cada dia, do amanhecer ao anoitecer — explicando a vida, a fé e o amor de Deus com profundidade e impacto.</div>
+    <div class="divider"><span></span><i>◆</i><span></span></div>
+  </div>
+  <div class="cards-grid" id="dayGrid"></div>
+</section>
+
+<!-- NIGHT SERMONS -->
+<section class="section" style="padding-top:0;">
+  <div class="section-header">
+    <span class="section-tag" data-t="tag_night">Noite Sagrada</span>
+    <div class="section-title">🌙 <span data-t="section_night_title">Pregações do Período Noturno</span></div>
+    <div class="section-sub" data-t="section_night_sub">No silêncio da noite, a Palavra de Deus ressoa com mais força. Mensagens poderosas para o coração que busca paz e verdade.</div>
+    <div class="divider"><span></span><i>◆</i><span></span></div>
+  </div>
+  <div class="cards-grid" id="nightGrid"></div>
+</section>
+
+<!-- THEOLOGY -->
+<section class="section" id="theology">
+  <div class="section-header">
+    <span class="section-tag" data-t="tag_theo">Provas & Factos Teológicos</span>
+    <div class="section-title">📚 <span data-t="section_theo_title">A Existência de Deus — Provas Irrefutáveis</span></div>
+    <div class="section-sub" data-t="section_theo_sub">A teologia não é cega — ela é sustentada por filosofia, ciência, história e experiência humana. Aqui encontras as maiores provas da existência de Deus.</div>
+    <div class="divider"><span></span><i>◆</i><span></span></div>
+  </div>
+  <div class="theo-grid" id="theoGrid"></div>
+</section>
+
+<!-- LIFE GOD FAITH -->
+<section class="section" id="life">
+  <div class="section-header">
+    <span class="section-tag" data-t="tag_life">Vida · Deus · Fé</span>
+    <div class="section-title">✦ <span data-t="section_life_title">O Que É a Vida, Deus e a Fé?</span></div>
+    <div class="section-sub" data-t="section_life_sub">Uma exploração profunda e detalhada das maiores questões da humanidade — respondidas com factos, filosofia, ciência e revelação bíblica.</div>
+    <div class="divider"><span></span><i>◆</i><span></span></div>
+  </div>
+  <div id="lifeBlocksContainer"></div>
+</section>
+
+<!-- YOUTH -->
+<section class="section" id="youth">
+  <div class="section-header">
+    <span class="section-tag" data-t="tag_youth">Abertura de Visão</span>
+    <div class="section-title">🔥 <span data-t="section_youth_title">A Fé para a Juventude — Sem Tabus</span></div>
+    <div class="section-sub" data-t="section_youth_sub">Respostas honestas e corajosas para as perguntas que os jovens fazem — sem censura, sem medo. A fé genuína não teme perguntas.</div>
+    <div class="divider"><span></span><i>◆</i><span></span></div>
+  </div>
+  <div class="youth-grid" id="youthGrid"></div>
+</section>
+
+<!-- RELIGIONS -->
+<section class="section" id="religions">
+  <div class="section-header">
+    <span class="section-tag" data-t="tag_rel">Diálogo Inter-Religioso</span>
+    <div class="section-title">🌍 <span data-t="section_rel_title">As Religiões do Mundo e a Busca por Deus</span></div>
+    <div class="section-sub" data-t="section_rel_sub">Todas as tradições religiosas do mundo são uma busca pela mesma luz. Aqui exploramos cada uma com respeito, profundidade e verdade.</div>
+    <div class="divider"><span></span><i>◆</i><span></span></div>
+  </div>
+  <div class="rel-grid" id="relGrid"></div>
+</section>
+
+<!-- BIBLE BOOKS -->
+<section class="section" id="bible">
+  <div class="section-header">
+    <span class="section-tag" data-t="tag_bible">Sagradas Escrituras</span>
+    <div class="section-title">📖 <span data-t="section_bible_title">A Bíblia — 66 Livros do Eterno</span></div>
+    <div class="section-sub" data-t="section_bible_sub">Explora, partilha e mergulha em cada capítulo das Sagradas Escrituras — do Génesis ao Apocalipse.</div>
+    <div class="divider"><span></span><i>◆</i><span></span></div>
+  </div>
+  <div class="books-grid" id="booksGrid"></div>
+</section>
+
+<!-- SCHEDULE -->
+<section class="section" id="schedule" style="padding-top:0;">
+  <div class="section-header">
+    <span class="section-tag" data-t="tag_sched">Programa</span>
+    <div class="section-title">📅 <span data-t="section_sched_title">Programa de Pregações — 24 Horas</span></div>
+    <div class="divider"><span></span><i>◆</i><span></span></div>
+  </div>
+  <div style="overflow-x:auto;">
+    <table class="sched-table" id="schedTable">
+      <thead><tr>
+        <th data-t="sched_time">Hora</th>
+        <th data-t="sched_title">Mensagem</th>
+        <th data-t="sched_speaker">Pregador</th>
+        <th data-t="sched_lang">Língua</th>
+        <th data-t="sched_period">Período</th>
+      </tr></thead>
+      <tbody id="schedBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- COMMUNITY -->
+<section class="section" id="community">
+  <div class="section-header">
+    <span class="section-tag" data-t="tag_community">Comunidade Global</span>
+    <div class="section-title">💬 <span data-t="section_community_title">Comentar · Partilhar · Aprender</span></div>
+    <div class="section-sub" data-t="section_community_sub">A Palavra de Deus une o mundo inteiro. Deixa o teu comentário em qualquer língua — partilha o que aprendeste hoje.</div>
+    <div class="divider"><span></span><i>◆</i><span></span></div>
+  </div>
+  <div class="community-wrap">
+    <div style="margin-bottom:2rem;">
+      <h3 style="font-family:'Cinzel',serif;color:var(--gold);font-size:1.1rem;margin-bottom:1.2rem;" data-t="form_title">✍️ Deixa o Teu Comentário ou Testemunho</h3>
+      <div class="form-row"><input type="text" class="xinput" id="cmtName" placeholder="O teu nome..." data-t-ph="form_name"></div>
+      <div class="form-row">
+        <select class="xinput" id="cmtLang" style="background:rgba(0,0,0,0.35);cursor:pointer;"></select>
+      </div>
+      <div class="form-row"><textarea class="xinput" id="cmtText" placeholder="Escreve o teu comentário, dúvida ou testemunho... Sem tabus, todas as perguntas são bem-vindas." data-t-ph="form_text"></textarea></div>
+      <button class="submit-cta" onclick="postComment()" data-t="form_submit">✞ Publicar Comentário</button>
+    </div>
+    <div class="cmts-list" id="cmtsList"></div>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-cross">✞</span>
+  <p class="footer-verse" id="footerVerse">"Eu sou o caminho, a verdade e a vida; ninguém vem ao Pai senão por mim." — João 14:6</p>
+  <p style="color:var(--text3);font-size:0.9rem;margin-top:0.5rem;">Gloria Dei — A Palavra de Deus para Todas as Nações</p>
+  <p class="footer-copy">© 2026 — In Nomine Patris et Filii et Spiritus Sancti · Amem</p>
+</footer>
+
+<!-- SERMON MODAL -->
+<div class="modal-overlay" id="sermonModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeSermonModal()">&times;</button>
+    <div class="modal-sermon-meta" id="smMeta"></div>
+    <div class="modal-sermon-title" id="smTitle"></div>
+    <div class="modal-body" id="smBody"></div>
+    <div class="modal-actions">
+      <button class="xbtn" onclick="shareCurrentSermon()">📤 <span data-t="btn_share">Partilhar</span></button>
+      <button class="xbtn" onclick="closeSermonModal()">✕ <span data-t="btn_close">Fechar</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- LANG MODAL -->
+<div class="lang-modal" id="langModal" onclick="closeLangOnBg(event)">
+  <div class="lang-box">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.5rem;">
+      <div style="font-family:'Cinzel',serif;color:var(--gold);font-size:1.1rem;letter-spacing:0.08em;" data-t="lang_modal_title">🌐 Escolhe o Teu Idioma</div>
+      <button class="modal-close" style="position:static;" onclick="closeLangModal()">&times;</button>
+    </div>
+    <p style="color:var(--text3);font-size:0.9rem;font-style:italic;" data-t="lang_modal_sub">A Palavra de Deus em todas as línguas do mundo</p>
+    <div class="lang-grid-modal" id="langGrid"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// =====================================================
+// TRANSLATIONS — 20 LANGUAGES
+// =====================================================
+const LANGS = {
+  pt:{name:"Português",flag:"🇵🇹",dir:"ltr",
+    hero_title:"Gloria Dei — A Palavra de Deus para o Mundo",
+    hero_sub:"Pregações Diárias · Teologia Profunda · Todas as Línguas",
+    hero_verse:'"Porque Deus amou o mundo de tal maneira que deu o seu Filho unigênito, para que todo aquele que nele crê não pereça, mas tenha a vida eterna."',
+    hero_verse_cite:"— João 3:16",
+    nav_sermons:"Pregações",nav_theology:"Teologia",nav_life:"Vida & Fé",
+    nav_youth:"Juventude",nav_religions:"Religiões",nav_bible:"Bíblia",nav_community:"Comunidade",
+    period_day:"☀️ Período Diurno (06h–18h)",period_night:"🌙 Período Noturno (18h–06h)",
+    scroll_cta:"Descer para a Palavra",
+    tag_daily:"Pregações Diárias",tag_night:"Noite Sagrada",tag_theo:"Provas & Factos Teológicos",
+    tag_life:"Vida · Deus · Fé",tag_youth:"Abertura de Visão",tag_rel:"Diálogo Inter-Religioso",
+    tag_bible:"Sagradas Escrituras",tag_sched:"Programa",tag_community:"Comunidade Global",
+    section_day_title:"Pregações do Período Diurno",section_night_title:"Pregações do Período Noturno",
+    section_day_sub:"Quatro mensagens profundas cada dia — explicando a vida, a fé e o amor de Deus.",
+    section_night_sub:"No silêncio da noite, a Palavra ressoa com mais força. Mensagens para o coração que busca paz.",
+    section_theo_title:"A Existência de Deus — Provas Irrefutáveis",
+    section_theo_sub:"A teologia é sustentada por filosofia, ciência, história e experiência humana.",
+    section_life_title:"O Que É a Vida, Deus e a Fé?",
+    section_life_sub:"Exploração profunda das maiores questões da humanidade.",
+    section_youth_title:"A Fé para a Juventude — Sem Tabus",
+    section_youth_sub:"Respostas honestas para as perguntas que os jovens fazem — sem censura.",
+    section_rel_title:"As Religiões do Mundo e a Busca por Deus",
+    section_rel_sub:"Todas as tradições religiosas são uma busca pela mesma luz.",
+    section_bible_title:"A Bíblia — 66 Livros do Eterno",
+    section_bible_sub:"Explora e mergulha em cada capítulo das Sagradas Escrituras.",
+    section_sched_title:"Programa de Pregações — 24 Horas",
+    section_community_title:"Comentar · Partilhar · Aprender",
+    section_community_sub:"A Palavra de Deus une o mundo. Deixa o teu comentário em qualquer língua.",
+    sched_time:"Hora",sched_title:"Mensagem",sched_speaker:"Pregador",sched_lang:"Língua",sched_period:"Período",
+    form_title:"✍️ Deixa o Teu Comentário ou Testemunho",
+    form_name:"O teu nome...",form_text:"Escreve o teu comentário, dúvida ou testemunho...",
+    form_submit:"✞ Publicar Comentário",
+    lang_modal_title:"🌐 Escolhe o Teu Idioma",lang_modal_sub:"A Palavra de Deus em todas as línguas do mundo",
+    btn_share:"Partilhar",btn_close:"Fechar",
+    live_title:"Deus É Luz: A Revelação do Eterno",
+    footer_verse:'"Eu sou o caminho, a verdade e a vida." — João 14:6'
+  },
+  en:{name:"English",flag:"🇬🇧",dir:"ltr",
+    hero_title:"Gloria Dei — God's Word for the World",
+    hero_sub:"Daily Sermons · Deep Theology · All Languages",
+    hero_verse:'"For God so loved the world that He gave His only begotten Son, that whoever believes in Him should not perish but have everlasting life."',
+    hero_verse_cite:"— John 3:16",
+    nav_sermons:"Sermons",nav_theology:"Theology",nav_life:"Life & Faith",
+    nav_youth:"Youth",nav_religions:"Religions",nav_bible:"Bible",nav_community:"Community",
+    period_day:"☀️ Day Period (6AM–6PM)",period_night:"🌙 Night Period (6PM–6AM)",
+    scroll_cta:"Scroll to the Word",
+    tag_daily:"Daily Sermons",tag_night:"Sacred Night",tag_theo:"Theological Proofs & Facts",
+    tag_life:"Life · God · Faith",tag_youth:"Vision Opening",tag_rel:"Interfaith Dialogue",
+    tag_bible:"Holy Scriptures",tag_sched:"Schedule",tag_community:"Global Community",
+    section_day_title:"Day Period Sermons",section_night_title:"Night Period Sermons",
+    section_day_sub:"Four deep messages every day — explaining life, faith and God's love with depth and impact.",
+    section_night_sub:"In the silence of night, God's Word resonates deeper. Messages for the heart seeking peace.",
+    section_theo_title:"The Existence of God — Irrefutable Evidence",
+    section_theo_sub:"Theology is supported by philosophy, science, history and human experience.",
+    section_life_title:"What Is Life, God and Faith?",
+    section_life_sub:"A deep and detailed exploration of humanity's greatest questions.",
+    section_youth_title:"Faith for Youth — No Taboos",
+    section_youth_sub:"Honest answers for the questions young people ask — no censorship, no fear.",
+    section_rel_title:"The World's Religions and the Search for God",
+    section_rel_sub:"Every religious tradition is a search for the same light.",
+    section_bible_title:"The Bible — 66 Books of the Eternal",
+    section_bible_sub:"Explore and dive into every chapter of Holy Scripture.",
+    section_sched_title:"Sermon Schedule — 24 Hours",
+    section_community_title:"Comment · Share · Learn",
+    section_community_sub:"God's Word unites the whole world. Leave your comment in any language.",
+    sched_time:"Time",sched_title:"Message",sched_speaker:"Preacher",sched_lang:"Language",sched_period:"Period",
+    form_title:"✍️ Leave Your Comment or Testimony",
+    form_name:"Your name...",form_text:"Write your comment, question or testimony...",
+    form_submit:"✞ Post Comment",
+    lang_modal_title:"🌐 Choose Your Language",lang_modal_sub:"God's Word in every language of the world",
+    btn_share:"Share",btn_close:"Close",
+    live_title:"God Is Light: The Revelation of the Eternal",
+    footer_verse:'"I am the way, the truth and the life." — John 14:6'
+  },
+  es:{name:"Español",flag:"🇪🇸",dir:"ltr",
+    hero_title:"Gloria Dei — La Palabra de Dios para el Mundo",
+    hero_sub:"Sermones Diarios · Teología Profunda · Todos los Idiomas",
+    hero_verse:'"Porque de tal manera amó Dios al mundo, que ha dado a su Hijo unigénito, para que todo aquel que en él cree no se pierda, sino que tenga vida eterna."',
+    hero_verse_cite:"— Juan 3:16",
+    nav_sermons:"Sermones",nav_theology:"Teología",nav_life:"Vida y Fe",
+    nav_youth:"Juventud",nav_religions:"Religiones",nav_bible:"Biblia",nav_community:"Comunidad",
+    period_day:"☀️ Período Diurno (06h–18h)",period_night:"🌙 Período Nocturno (18h–06h)",
+    scroll_cta:"Bajar a la Palabra",
+    tag_daily:"Sermones Diarios",tag_night:"Noche Sagrada",tag_theo:"Pruebas y Hechos Teológicos",
+    tag_life:"Vida · Dios · Fe",tag_youth:"Apertura de Visión",tag_rel:"Diálogo Interreligioso",
+    tag_bible:"Sagradas Escrituras",tag_sched:"Programa",tag_community:"Comunidad Global",
+    section_day_title:"Sermones del Período Diurno",section_night_title:"Sermones del Período Nocturno",
+    section_day_sub:"Cuatro mensajes profundos cada día — explicando la vida, la fe y el amor de Dios.",
+    section_night_sub:"En el silencio de la noche, la Palabra de Dios resuena con más fuerza.",
+    section_theo_title:"La Existencia de Dios — Pruebas Irrefutables",
+    section_theo_sub:"La teología está sustentada por filosofía, ciencia, historia y experiencia humana.",
+    section_life_title:"¿Qué Es la Vida, Dios y la Fe?",
+    section_life_sub:"Una exploración profunda y detallada de las grandes preguntas de la humanidad.",
+    section_youth_title:"La Fe para los Jóvenes — Sin Tabúes",
+    section_youth_sub:"Respuestas honestas a las preguntas que hacen los jóvenes — sin censura.",
+    section_rel_title:"Las Religiones del Mundo y la Búsqueda de Dios",
+    section_rel_sub:"Todas las tradiciones religiosas son una búsqueda de la misma luz.",
+    section_bible_title:"La Biblia — 66 Libros del Eterno",
+    section_bible_sub:"Explora y sumérgete en cada capítulo de las Sagradas Escrituras.",
+    section_sched_title:"Programa de Sermones — 24 Horas",
+    section_community_title:"Comentar · Compartir · Aprender",
+    section_community_sub:"La Palabra de Dios une al mundo entero.",
+    sched_time:"Hora",sched_title:"Mensaje",sched_speaker:"Predicador",sched_lang:"Idioma",sched_period:"Período",
+    form_title:"✍️ Deja tu Comentario o Testimonio",
+    form_name:"Tu nombre...",form_text:"Escribe tu comentario, pregunta o testimonio...",
+    form_submit:"✞ Publicar Comentario",
+    lang_modal_title:"🌐 Elige Tu Idioma",lang_modal_sub:"La Palabra de Dios en todos los idiomas del mundo",
+    btn_share:"Compartir",btn_close:"Cerrar",
+    live_title:"Dios Es Luz: La Revelación del Eterno",
+    footer_verse:'"Yo soy el camino, la verdad y la vida." — Juan 14:6'
+  },
+  fr:{name:"Français",flag:"🇫🇷",dir:"ltr",
+    hero_title:"Gloria Dei — La Parole de Dieu pour le Monde",
+    hero_sub:"Sermons Quotidiens · Théologie Profonde · Toutes les Langues",
+    hero_verse:'"Car Dieu a tant aimé le monde qu\'il a donné son Fils unique, afin que quiconque croit en lui ne périsse pas, mais ait la vie éternelle."',
+    hero_verse_cite:"— Jean 3:16",
+    nav_sermons:"Sermons",nav_theology:"Théologie",nav_life:"Vie & Foi",
+    nav_youth:"Jeunesse",nav_religions:"Religions",nav_bible:"Bible",nav_community:"Communauté",
+    period_day:"☀️ Période Diurne (06h–18h)",period_night:"🌙 Période Nocturne (18h–06h)",
+    scroll_cta:"Descendre vers la Parole",
+    tag_daily:"Sermons Quotidiens",tag_night:"Nuit Sacrée",tag_theo:"Preuves Théologiques",
+    tag_life:"Vie · Dieu · Foi",tag_youth:"Ouverture de Vision",tag_rel:"Dialogue Interreligieux",
+    tag_bible:"Saintes Écritures",tag_sched:"Programme",tag_community:"Communauté Mondiale",
+    section_day_title:"Sermons de la Période Diurne",section_night_title:"Sermons de la Période Nocturne",
+    section_day_sub:"Quatre messages profonds chaque jour — expliquant la vie, la foi et l'amour de Dieu.",
+    section_night_sub:"Dans le silence de la nuit, la Parole de Dieu résonne plus fort.",
+    section_theo_title:"L'Existence de Dieu — Preuves Irréfutables",
+    section_theo_sub:"La théologie est soutenue par la philosophie, la science, l'histoire.",
+    section_life_title:"Qu'est-ce que la Vie, Dieu et la Foi ?",
+    section_life_sub:"Une exploration profonde des plus grandes questions de l'humanité.",
+    section_youth_title:"La Foi pour les Jeunes — Sans Tabous",
+    section_youth_sub:"Des réponses honnêtes aux questions que posent les jeunes — sans censure.",
+    section_rel_title:"Les Religions du Monde et la Quête de Dieu",
+    section_rel_sub:"Toutes les traditions religieuses sont une quête de la même lumière.",
+    section_bible_title:"La Bible — 66 Livres de l'Éternel",
+    section_bible_sub:"Explore et plonge dans chaque chapitre des Saintes Écritures.",
+    section_sched_title:"Programme des Sermons — 24 Heures",
+    section_community_title:"Commenter · Partager · Apprendre",
+    section_community_sub:"La Parole de Dieu unit le monde entier.",
+    sched_time:"Heure",sched_title:"Message",sched_speaker:"Prédicateur",sched_lang:"Langue",sched_period:"Période",
+    form_title:"✍️ Laisse ton Commentaire ou Témoignage",
+    form_name:"Ton nom...",form_text:"Écris ton commentaire, question ou témoignage...",
+    form_submit:"✞ Publier le Commentaire",
+    lang_modal_title:"🌐 Choisir Ta Langue",lang_modal_sub:"La Parole de Dieu dans toutes les langues du monde",
+    btn_share:"Partager",btn_close:"Fermer",
+    live_title:"Dieu Est Lumière : La Révélation de l'Éternel",
+    footer_verse:'"Je suis le chemin, la vérité et la vie." — Jean 14:6'
+  },
+  de:{name:"Deutsch",flag:"🇩🇪",dir:"ltr",
+    hero_title:"Gloria Dei — Gottes Wort für die Welt",hero_sub:"Tägliche Predigten · Tiefe Theologie · Alle Sprachen",
+    hero_verse:'"Denn also hat Gott die Welt geliebt, dass er seinen eingeborenen Sohn gab."',hero_verse_cite:"— Johannes 3:16",
+    nav_sermons:"Predigten",nav_theology:"Theologie",nav_life:"Leben & Glaube",nav_youth:"Jugend",
+    nav_religions:"Religionen",nav_bible:"Bibel",nav_community:"Gemeinschaft",
+    period_day:"☀️ Tageszeit (06h–18h)",period_night:"🌙 Nachtzeit (18h–06h)",scroll_cta:"Zur Predigt",
+    tag_daily:"Tägliche Predigten",section_day_title:"Predigten der Tageszeit",section_night_title:"Predigten der Nachtzeit",
+    section_theo_title:"Die Existenz Gottes — Unwiderlegliche Beweise",
+    section_life_title:"Was ist Leben, Gott und Glaube?",section_youth_title:"Glaube für die Jugend — Keine Tabus",
+    section_rel_title:"Die Weltreligionen und die Suche nach Gott",section_bible_title:"Die Bibel — 66 Bücher des Ewigen",
+    section_sched_title:"Predigtplan — 24 Stunden",section_community_title:"Kommentieren · Teilen · Lernen",
+    sched_time:"Zeit",sched_title:"Botschaft",sched_speaker:"Prediger",sched_lang:"Sprache",sched_period:"Zeitraum",
+    form_name:"Dein Name...",form_text:"Schreib deinen Kommentar...",form_submit:"✞ Kommentar Posten",
+    lang_modal_title:"🌐 Deine Sprache Wählen",btn_share:"Teilen",btn_close:"Schließen",
+    live_title:"Gott ist Licht: Die Offenbarung des Ewigen",
+    footer_verse:'"Ich bin der Weg, die Wahrheit und das Leben." — Johannes 14:6'
+  },
+  it:{name:"Italiano",flag:"🇮🇹",dir:"ltr",
+    hero_title:"Gloria Dei — La Parola di Dio per il Mondo",hero_sub:"Predicazioni Quotidiane · Teologia Profonda · Tutte le Lingue",
+    hero_verse:'"Dio ha tanto amato il mondo che ha dato il suo Figlio unigenito."',hero_verse_cite:"— Giovanni 3:16",
+    nav_sermons:"Predicazioni",nav_theology:"Teologia",nav_life:"Vita & Fede",nav_youth:"Gioventù",
+    nav_religions:"Religioni",nav_bible:"Bibbia",nav_community:"Comunità",
+    period_day:"☀️ Periodo Diurno (06h–18h)",period_night:"🌙 Periodo Notturno (18h–06h)",scroll_cta:"Vai alla Parola",
+    tag_daily:"Predicazioni Quotidiane",section_day_title:"Predicazioni del Periodo Diurno",section_night_title:"Predicazioni del Periodo Notturno",
+    section_theo_title:"L'Esistenza di Dio — Prove Inconfutabili",
+    section_life_title:"Cos'è la Vita, Dio e la Fede?",section_youth_title:"La Fede per i Giovani — Senza Tabù",
+    section_rel_title:"Le Religioni del Mondo e la Ricerca di Dio",section_bible_title:"La Bibbia — 66 Libri dell'Eterno",
+    section_sched_title:"Programma delle Predicazioni — 24 Ore",section_community_title:"Commentare · Condividere · Imparare",
+    sched_time:"Ora",sched_title:"Messaggio",sched_speaker:"Predicatore",sched_lang:"Lingua",sched_period:"Periodo",
+    form_name:"Il tuo nome...",form_text:"Scrivi il tuo commento...",form_submit:"✞ Pubblica Commento",
+    lang_modal_title:"🌐 Scegli la Tua Lingua",btn_share:"Condividi",btn_close:"Chiudi",
+    live_title:"Dio È Luce: La Rivelazione dell'Eterno",
+    footer_verse:'"Io sono la via, la verità e la vita." — Giovanni 14:6'
+  },
+  sw:{name:"Kiswahili",flag:"🇰🇪",dir:"ltr",
+    hero_title:"Gloria Dei — Neno la Mungu kwa Dunia",hero_sub:"Mahubiri ya Kila Siku · Theolojia ya Kina · Lugha Zote",
+    hero_verse:'"Kwa maana Mungu aliupenda ulimwengu hivi kwamba alimtoa Mwanawe wa pekee."',hero_verse_cite:"— Yohana 3:16",
+    nav_sermons:"Mahubiri",nav_theology:"Theolojia",nav_life:"Maisha & Imani",nav_youth:"Vijana",
+    nav_religions:"Dini",nav_bible:"Biblia",nav_community:"Jamii",
+    period_day:"☀️ Mchana (06h–18h)",period_night:"🌙 Usiku (18h–06h)",scroll_cta:"Shuka kwa Neno",
+    tag_daily:"Mahubiri ya Kila Siku",section_day_title:"Mahubiri ya Mchana",section_night_title:"Mahubiri ya Usiku",
+    section_theo_title:"Uwepo wa Mungu — Ushahidi Usiopingika",
+    section_life_title:"Maisha, Mungu na Imani ni Nini?",section_youth_title:"Imani kwa Vijana — Bila Mwiko",
+    section_rel_title:"Dini za Dunia na Utafutaji wa Mungu",section_bible_title:"Biblia — Vitabu 66 vya Milele",
+    section_sched_title:"Ratiba ya Mahubiri — Masaa 24",section_community_title:"Kutoa Maoni · Kushiriki · Kujifunza",
+    sched_time:"Saa",sched_title:"Ujumbe",sched_speaker:"Mhubiri",sched_lang:"Lugha",sched_period:"Kipindi",
+    form_name:"Jina lako...",form_text:"Andika maoni, swali au ushuhuda wako...",form_submit:"✞ Chapisha Maoni",
+    lang_modal_title:"🌐 Chagua Lugha Yako",btn_share:"Shiriki",btn_close:"Funga",
+    live_title:"Mungu ni Nuru: Ufunuo wa Milele",
+    footer_verse:'"Mimi ndimi njia, kweli na uzima." — Yohana 14:6'
+  },
+  kg:{name:"Kikongo",flag:"🇦🇴",dir:"ltr",
+    hero_title:"Gloria Dei — Kanda kia Nzambi ku Nza",hero_sub:"Ditomba dia Lumbu · Teologia Yenzolo · Minzonzi Yonso",
+    hero_verse:'"Nzambi wazolele nza beni, beni, ye wanika Mwana Andi wa kaka."',hero_verse_cite:"— Yohane 3:16",
+    nav_sermons:"Ditomba",nav_theology:"Teologia",nav_life:"Luzingu & Kisambu",nav_youth:"Bakento",
+    nav_religions:"Bikumbu",nav_bible:"Biblia",nav_community:"Kanda",
+    period_day:"☀️ Ntandilu (06h–18h)",period_night:"🌙 Butu (18h–06h)",scroll_cta:"Kota Mu Kanda",
+    tag_daily:"Ditomba dia Lumbu",section_day_title:"Ditomba dia Ntandilu",section_night_title:"Ditomba dia Butu",
+    section_theo_title:"Muntu wa Nzambi — Bilembo Bia Nzambi",
+    section_life_title:"Luzingu, Nzambi ye Kisambu ke Nki?",section_youth_title:"Kisambu ku Bakento — Ntoto Yonso",
+    section_rel_title:"Bikumbu bia Nza ye Kunzungila Nzambi",section_bible_title:"Biblia — Makanda 66 ma Nzambi",
+    section_sched_title:"Programa wa Ditomba — Ntangu 24",section_community_title:"Mafwanisu · Kabola · Kuzaya",
+    sched_time:"Ntangu",sched_title:"Nsamu",sched_speaker:"Mfumu",sched_lang:"Kinzonzi",sched_period:"Ntangu",
+    form_name:"Zina diaku...",form_text:"Vandika mafwanisu waku...",form_submit:"✞ Tuma Mafwanisu",
+    lang_modal_title:"🌐 Sona Kinzonzi Kiaku",btn_share:"Kabola",btn_close:"Zibula",
+    live_title:"Nzambi ke Kuwanga: Monoko wa Nzambi",
+    footer_verse:'"Mono ke nzila, ngangu ye luzingu." — Yohane 14:6'
+  },
+  ar:{name:"العربية",flag:"🇸🇦",dir:"rtl",
+    hero_title:"مجد الله — كلمة الله للعالم",hero_sub:"عظات يومية · لاهوت عميق · كل اللغات",
+    hero_verse:'"لأَنَّهُ هَكَذَا أَحَبَّ اللهُ الْعَالَمَ حَتَّى بَذَلَ ابْنَهُ الْوَحِيدَ."',hero_verse_cite:"— يوحنا ٣:١٦",
+    nav_sermons:"العظات",nav_theology:"اللاهوت",nav_life:"الحياة والإيمان",nav_youth:"الشباب",
+    nav_religions:"الأديان",nav_bible:"الكتاب المقدس",nav_community:"المجتمع",
+    period_day:"☀️ الفترة النهارية (٦ص–٦م)",period_night:"🌙 الفترة الليلية (٦م–٦ص)",scroll_cta:"إلى الكلمة",
+    tag_daily:"عظات يومية",section_day_title:"عظات الفترة النهارية",section_night_title:"عظات الفترة الليلية",
+    section_theo_title:"وجود الله — أدلة لا تُدحض",
+    section_life_title:"ما هي الحياة والله والإيمان؟",section_youth_title:"الإيمان للشباب — بلا محظورات",
+    section_rel_title:"أديان العالم والبحث عن الله",section_bible_title:"الكتاب المقدس — ٦٦ سفراً للأبدي",
+    section_sched_title:"برنامج العظات — ٢٤ ساعة",section_community_title:"التعليق · المشاركة · التعلم",
+    sched_time:"الوقت",sched_title:"الرسالة",sched_speaker:"الواعظ",sched_lang:"اللغة",sched_period:"الفترة",
+    form_name:"اسمك...",form_text:"اكتب تعليقك أو شهادتك...",form_submit:"✞ نشر التعليق",
+    lang_modal_title:"🌐 اختر لغتك",btn_share:"مشاركة",btn_close:"إغلاق",
+    live_title:"الله نور: وحي الأبدي",
+    footer_verse:'"أَنَا هُوَ الطَّرِيقُ وَالْحَقُّ وَالْحَيَاةُ." — يوحنا ١٤:٦'
+  },
+  zh:{name:"中文",flag:"🇨🇳",dir:"ltr",
+    hero_title:"上帝的荣耀 — 上帝的话语传遍全世界",hero_sub:"每日讲道 · 深度神学 · 所有语言",
+    hero_verse:'"神爱世人，甚至将他的独生子赐给他们，叫一切信他的，不至灭亡，反得永生。"',hero_verse_cite:"— 约翰福音 3:16",
+    nav_sermons:"讲道",nav_theology:"神学",nav_life:"生命与信仰",nav_youth:"青年",
+    nav_religions:"宗教",nav_bible:"圣经",nav_community:"社区",
+    period_day:"☀️ 白天 (06h–18h)",period_night:"🌙 夜晚 (18h–06h)",scroll_cta:"进入话语",
+    tag_daily:"每日讲道",section_day_title:"白天讲道",section_night_title:"夜间讲道",
+    section_theo_title:"上帝的存在 — 无可辩驳的证据",
+    section_life_title:"什么是生命、上帝和信仰？",section_youth_title:"给年轻人的信仰 — 无禁忌",
+    section_rel_title:"世界宗教与对上帝的寻求",section_bible_title:"圣经 — 永恒的66卷书",
+    section_sched_title:"讲道时间表 — 24小时",section_community_title:"评论 · 分享 · 学习",
+    sched_time:"时间",sched_title:"信息",sched_speaker:"传道人",sched_lang:"语言",sched_period:"时段",
+    form_name:"你的名字...",form_text:"写下你的评论或见证...",form_submit:"✞ 发布评论",
+    lang_modal_title:"🌐 选择你的语言",btn_share:"分享",btn_close:"关闭",
+    live_title:"上帝是光：永恒的启示",
+    footer_verse:'"我就是道路、真理、生命。" — 约翰福音 14:6'
+  },
+  hi:{name:"हिंदी",flag:"🇮🇳",dir:"ltr",
+    hero_title:"Gloria Dei — ईश्वर का वचन दुनिया के लिए",hero_sub:"दैनिक उपदेश · गहरी धर्मशास्त्र · सभी भाषाएं",
+    hero_verse:'"क्योंकि परमेश्वर ने जगत से ऐसा प्रेम रखा कि उस ने अपना एकलौता पुत्र दे दिया।"',hero_verse_cite:"— यूहन्ना 3:16",
+    nav_sermons:"उपदेश",nav_theology:"धर्मशास्त्र",nav_life:"जीवन और विश्वास",nav_youth:"युवा",
+    nav_religions:"धर्म",nav_bible:"बाइबिल",nav_community:"समुदाय",
+    period_day:"☀️ दिन का समय (06h–18h)",period_night:"🌙 रात का समय (18h–06h)",scroll_cta:"वचन तक जाएं",
+    tag_daily:"दैनिक उपदेश",section_day_title:"दिन के उपदेश",section_night_title:"रात के उपदेश",
+    section_theo_title:"ईश्वर का अस्तित्व — अखंडनीय प्रमाण",
+    section_life_title:"जीवन, ईश्वर और विश्वास क्या है?",section_youth_title:"युवाओं के लिए विश्वास — बिना वर्जना",
+    section_rel_title:"विश्व के धर्म और ईश्वर की खोज",section_bible_title:"बाइबिल — अनंत की 66 पुस्तकें",
+    section_sched_title:"उपदेश कार्यक्रम — 24 घंटे",section_community_title:"टिप्पणी · साझा · सीखें",
+    sched_time:"समय",sched_title:"संदेश",sched_speaker:"उपदेशक",sched_lang:"भाषा",sched_period:"समयकाल",
+    form_name:"आपका नाम...",form_text:"अपनी टिप्पणी या गवाही लिखें...",form_submit:"✞ टिप्पणी प्रकाशित करें",
+    lang_modal_title:"🌐 अपनी भाषा चुनें",btn_share:"साझा करें",btn_close:"बंद करें",
+    live_title:"परमेश्वर प्रकाश है: अनंत का प्रकाशन",
+    footer_verse:'"मैं मार्ग, सत्य और जीवन हूँ।" — यूहन्ना 14:6'
+  },
+  ru:{name:"Русский",flag:"🇷🇺",dir:"ltr",
+    hero_title:"Gloria Dei — Слово Божье для Мира",hero_sub:"Ежедневные Проповеди · Глубокая Теология · Все Языки",
+    hero_verse:'"Ибо так возлюбил Бог мир, что отдал Сына Своего Единородного."',hero_verse_cite:"— Иоанна 3:16",
+    nav_sermons:"Проповеди",nav_theology:"Теология",nav_life:"Жизнь и Вера",nav_youth:"Молодёжь",
+    nav_religions:"Религии",nav_bible:"Библия",nav_community:"Сообщество",
+    period_day:"☀️ Дневное время (06h–18h)",period_night:"🌙 Ночное время (18h–06h)",scroll_cta:"К Слову",
+    tag_daily:"Ежедневные Проповеди",section_day_title:"Дневные Проповеди",section_night_title:"Ночные Проповеди",
+    section_theo_title:"Существование Бога — Неопровержимые Доказательства",
+    section_life_title:"Что такое Жизнь, Бог и Вера?",section_youth_title:"Вера для Молодёжи — Без Табу",
+    section_rel_title:"Мировые Религии и Поиск Бога",section_bible_title:"Библия — 66 Книг Вечного",
+    section_sched_title:"Расписание Проповедей — 24 Часа",section_community_title:"Комментировать · Делиться · Учиться",
+    sched_time:"Время",sched_title:"Послание",sched_speaker:"Проповедник",sched_lang:"Язык",sched_period:"Период",
+    form_name:"Ваше имя...",form_text:"Напишите комментарий или свидетельство...",form_submit:"✞ Опубликовать",
+    lang_modal_title:"🌐 Выберите Язык",btn_share:"Поделиться",btn_close:"Закрыть",
+    live_title:"Бог есть Свет: Откровение Вечного",
+    footer_verse:'"Я есмь путь и истина и жизнь." — Иоанна 14:6'
+  },
+  ja:{name:"日本語",flag:"🇯🇵",dir:"ltr",
+    hero_title:"Gloria Dei — 神の言葉、世界へ",hero_sub:"毎日の説教 · 深い神学 · すべての言語",
+    hero_verse:'"神は、実に、そのひとり子をお与えになったほどに世を愛された。"',hero_verse_cite:"— ヨハネ 3:16",
+    nav_sermons:"説教",nav_theology:"神学",nav_life:"命と信仰",nav_youth:"若者",
+    nav_religions:"宗教",nav_bible:"聖書",nav_community:"コミュニティ",
+    period_day:"☀️ 昼間 (06h–18h)",period_night:"🌙 夜間 (18h–06h)",scroll_cta:"み言葉へ",
+    tag_daily:"毎日の説教",section_day_title:"昼の説教",section_night_title:"夜の説教",
+    section_theo_title:"神の存在 — 反論できない証拠",
+    section_life_title:"命・神・信仰とは何か？",section_youth_title:"若者への信仰 — タブーなし",
+    section_rel_title:"世界の宗教と神の探求",section_bible_title:"聖書 — 永遠の66書",
+    section_sched_title:"説教スケジュール — 24時間",section_community_title:"コメント · シェア · 学ぶ",
+    sched_time:"時間",sched_title:"メッセージ",sched_speaker:"説教者",sched_lang:"言語",sched_period:"時間帯",
+    form_name:"お名前...",form_text:"コメントや証しを書いてください...",form_submit:"✞ 投稿する",
+    lang_modal_title:"🌐 言語を選択",btn_share:"シェア",btn_close:"閉じる",
+    live_title:"神は光：永遠の啓示",
+    footer_verse:'"わたしは道であり、真理であり、命である。" — ヨハネ 14:6'
+  },
+  ln:{name:"Lingála",flag:"🇨🇩",dir:"ltr",
+    hero_title:"Gloria Dei — Liloba la Nzambe mpo na Mokili",hero_sub:"Maloba ya Mokolo Nyonso · Teoloji ya Mozindo · Minoko Nyonso",
+    hero_verse:'"Nzambe alingaki mokili mingi, kino apesaki Mwana na ye se moko."',hero_verse_cite:"— Yoane 3:16",
+    nav_sermons:"Maloba",nav_theology:"Teoloji",nav_life:"Bomoi & Kondima",nav_youth:"Bilenge",
+    nav_religions:"Ndinga",nav_bible:"Biblia",nav_community:"Bato",
+    period_day:"☀️ Ntongo (06h–18h)",period_night:"🌙 Butu (18h–06h)",scroll_cta:"Kokita na Liloba",
+    tag_daily:"Maloba ya Mokolo",section_day_title:"Maloba ya Ntongo",section_night_title:"Maloba ya Butu",
+    section_theo_title:"Nzambe Azali — Litatoli ya Solo",
+    section_life_title:"Bomoi, Nzambe pe Kondima ezali nini?",section_youth_title:"Kondima mpo na Bilenge — Soki Ata Eloko Te",
+    section_rel_title:"Mindinga ya Mokili pe Koluka Nzambe",section_bible_title:"Biblia — Buku 66 ya Seko",
+    section_sched_title:"Lisolo ya Maloba — Ngonga 24",section_community_title:"Kolobela · Kopesa · Koyekola",
+    sched_time:"Ngonga",sched_title:"Nsango",sched_speaker:"Olobaka",sched_lang:"Nkanda",sched_period:"Ntango",
+    form_name:"Nkombo na yo...",form_text:"Koma malobela na yo...",form_submit:"✞ Pinda Malobela",
+    lang_modal_title:"🌐 Pona Nkanda na Yo",btn_share:"Pesa",btn_close:"Zipa",
+    live_title:"Nzambe Azali Pole: Lokumu ya Seko",
+    footer_verse:'"Nazali nzela, solo pe bomoi." — Yoane 14:6'
+  },
+  km:{name:"Kimbundu",flag:"🇦🇴",dir:"ltr",
+    hero_title:"Gloria Dei — Kamba kia Nzambi mu Yulu",hero_sub:"Kusamba kua Mulemba · Teologia Asa Kutunda · Milua Yonso",
+    hero_verse:'"Nzambi wakujinga yulu enyi, ukumila Mona uze wasonekenu."',hero_verse_cite:"— João 3:16",
+    nav_sermons:"Kusamba",nav_theology:"Teologia",nav_life:"Ubuke & Musango",nav_youth:"Angerekezi",
+    nav_religions:"Mikanda",nav_bible:"Biblia",nav_community:"Jinga",
+    period_day:"☀️ Busuame (06h–18h)",period_night:"🌙 Usuku (18h–06h)",scroll_cta:"Iza ku Kamba",
+    tag_daily:"Kusamba kua Mulemba",section_day_title:"Kusamba kua Busuame",section_night_title:"Kusamba kua Usuku",
+    section_theo_title:"Nzambi Ari — Ubanga ua Nzambi",
+    section_life_title:"Ubuke, Nzambi ni Musango ni Ngi?",section_youth_title:"Musango ku Angerekezi — Kanji Kia Ukamba",
+    section_rel_title:"Mikanda ya Yulu ni Kutunda Nzambi",section_bible_title:"Biblia — Mikanda 66 ya Mujima",
+    section_sched_title:"Programa ua Kusamba — Mawaka 24",section_community_title:"Kalakala · Konola · Kubanga",
+    sched_time:"Mawaka",sched_title:"Nsango",sched_speaker:"Musamba",sched_lang:"Milua",sched_period:"Ntangu",
+    form_name:"Jina diaku...",form_text:"Soma kalakala kiaku...",form_submit:"✞ Baka Kalakala",
+    lang_modal_title:"🌐 Sona Milua Iaku",btn_share:"Konola",btn_close:"Zibula",
+    live_title:"Nzambi ari Muangu: Unzambi ua Mujima",
+    footer_verse:'"Mimi kia nzila, ukweli ni ubuke." — João 14:6'
+  },
+  yo:{name:"Yorùbá",flag:"🇳🇬",dir:"ltr",
+    hero_title:"Gloria Dei — Ọrọ Ọlọrun fun Aiye",hero_sub:"Ẹkọ Ojoojumọ · Ẹkọ Ìsìn Jinlẹ · Gbogbo Ede",
+    hero_verse:'"Nítorí Ọlọrun fẹran aiye tobẹ, tó fi Ọmọ Rẹ ìkànìkán fún un."',hero_verse_cite:"— Johanu 3:16",
+    nav_sermons:"Ẹkọ",nav_theology:"Ẹkọ Ìsìn",nav_life:"Ìyè & Ìgbàgbọ",nav_youth:"Ọdọ",
+    nav_religions:"Ìsìn",nav_bible:"Bibeli",nav_community:"Àwùjọ",
+    period_day:"☀️ Ọsán (06h–18h)",period_night:"🌙 Òru (18h–06h)",scroll_cta:"Lọ sí Ọrọ",
+    tag_daily:"Ẹkọ Ojoojumọ",section_day_title:"Ẹkọ Ọsán",section_night_title:"Ẹkọ Òru",
+    section_theo_title:"Ìwàláàyè Ọlọrun — Ẹri Tó Ò Ṣeéjiyàn",
+    section_life_title:"Kíni Ìyè, Ọlọrun àti Ìgbàgbọ?",section_youth_title:"Ìgbàgbọ fún Ọdọ — Láìsí Ẹtabù",
+    section_rel_title:"Àwọn Ìsìn Aiye àti Ìwá Ọlọrun",section_bible_title:"Bibeli — Àwọn Ìwé 66 ti Àyérayé",
+    section_sched_title:"Ètò Ẹkọ — Wákàtí 24",section_community_title:"Ẹsọ · Pínpín · Kíkọ",
+    sched_time:"Àkókò",sched_title:"Ìfiranṣẹ",sched_speaker:"Àlùfáà",sched_lang:"Ede",sched_period:"Àkókò",
+    form_name:"Orúkọ rẹ...",form_text:"Kọ ẹsọ tabi ẹrí rẹ...",form_submit:"✞ Ẹsọ Tẹ",
+    lang_modal_title:"🌐 Yan Ede Rẹ",btn_share:"Pín",btn_close:"Pa",
+    live_title:"Ọlọrun Ni Imọlẹ: Ìfihàn Àyérayé",
+    footer_verse:'"Èmi ni ọnà, òtítọ, àti ìyè." — Johanu 14:6'
+  },
+  ha:{name:"Hausa",flag:"🇳🇬",dir:"ltr",
+    hero_title:"Gloria Dei — Kalmar Allah Ga Duniya",hero_sub:"Wa'azi na Yau da Kullum · Tauhidi Mai Zurfi · Dukkan Harsunan",
+    hero_verse:'"Gama Allah ya ƙaunaci duniya haka, har ya ba da ɗansa makaɗaicin."',hero_verse_cite:"— Yahaya 3:16",
+    nav_sermons:"Wa'azi",nav_theology:"Tauhidi",nav_life:"Rayuwa & Imani",nav_youth:"Matasa",
+    nav_religions:"Addinai",nav_bible:"Littafi Mai Tsarki",nav_community:"Al'umma",
+    period_day:"☀️ Rana (06h–18h)",period_night:"🌙 Dare (18h–06h)",scroll_cta:"Zuwa Kalmar",
+    tag_daily:"Wa'azi na Yau",section_day_title:"Wa'azin Rana",section_night_title:"Wa'azin Dare",
+    section_theo_title:"Kasancewar Allah — Shaida Mara Shakka",
+    section_life_title:"Menene Rayuwa, Allah da Imani?",section_youth_title:"Imani ga Matasa — Ba Tare da Wata Hanke",
+    section_rel_title:"Addinan Duniya da Neman Allah",section_bible_title:"Littafi Mai Tsarki — Littattafai 66 na Madawwami",
+    section_sched_title:"Jadawalin Wa'azi — Awanni 24",section_community_title:"Sharhi · Raba · Koya",
+    sched_time:"Lokaci",sched_title:"Saƙo",sched_speaker:"Mai Wa'azi",sched_lang:"Harshe",sched_period:"Lokaci",
+    form_name:"Sunanka...",form_text:"Rubuta sharhi ko shaida...",form_submit:"✞ Buga Sharhi",
+    lang_modal_title:"🌐 Zaɓi Yaren Ka",btn_share:"Raba",btn_close:"Rufe",
+    live_title:"Allah Haske Ne: Wahayin Madawwami",
+    footer_verse:'"Ni ne hanya, gaskiya da rayuwa." — Yahaya 14:6'
+  }
+};
+
+// =====================================================
+// SERMON DATA
+// =====================================================
+const sermons = [
+  {
+    id:1,period:"day",time:"06:00",
+    book:"Génesis 1:1 — João 1:1",
+    title:"No Princípio Era o Verbo — A Criação e o Criador",
+    titleEn:"In the Beginning Was the Word",
+    verse:'"No princípio era o Verbo, e o Verbo estava com Deus, e o Verbo era Deus." — João 1:1',
+    summary:"Uma exploração profunda da criação do universo e o que significa que Deus era antes de tudo.",
+    comments:47,
+    full:`<p><strong>Antes de tudo existir, existia Deus.</strong> Esta é a declaração mais audaciosa e revolucionária de toda a história humana. Génesis 1:1 não começa com uma explicação filosófica nem com uma prova científica — começa com um facto: <em>"No princípio, Deus criou os céus e a terra."</em></p>
+    <blockquote style="border-left:3px solid rgba(232,169,48,0.5);padding:1rem 1.5rem;background:rgba(232,169,48,0.04);margin:1.2rem 0;font-style:italic;color:var(--ivory2);line-height:1.8;">
+    "O universo não podia ter criado a si mesmo. A entropia, as leis da física, a fine-tuning das constantes universais — tudo aponta para um Designer Inteligente."<cite style="display:block;text-align:right;color:var(--gold3);font-style:normal;font-size:0.82rem;margin-top:0.4rem;">— Argumento Cosmológico (Leibniz, Kalam)</cite></blockquote>
+    <p><strong>O Big Bang e a Criação:</strong> A ciência confirma que o universo teve um início absoluto. Antes do Big Bang (há ~13,8 mil milhões de anos), não existia espaço, tempo, nem matéria. Algo — ou Alguém — deve ter sido a causa primeira.</p>
+    <p><strong>A Fine-Tuning do Universo:</strong> Os físicos descobriram que as constantes fundamentais do universo (a força gravitacional, a massa do electrão, a velocidade da luz) são ajustadas com uma precisão de 1 em 10^120 para permitir a existência de vida. <em>A probabilidade de isso ocorrer por acaso é matematicamente zero.</em></p>
+    <p><strong>João 1:1</strong> revela que o Criador não é uma força impessoal — é o Verbo (logos), a Razão, a Inteligência que deu origem a tudo. E esse Verbo tornou-se carne em Jesus Cristo. <em>Deus entrou na sua própria criação.</em></p>
+    <p><strong>Implicação para a sua vida:</strong> Se foste criado por um Deus pessoal e inteligente, isso significa que a tua vida tem propósito, valor e significado eterno. Não és um acidente cósmico — és uma obra-prima deliberada.</p>`
+  },
+  {
+    id:2,period:"day",time:"09:00",
+    book:"Salmos 139:1-16",
+    title:"Deus Conhece-te — A Intimidade do Eterno",
+    titleEn:"God Knows You — The Intimacy of the Eternal",
+    verse:'"Senhor, tu me sondas e me conheces. Sabes quando me sento e quando me levanto." — Salmos 139:1-2',
+    summary:"A surpreendente verdade de que Deus conhece cada pensamento, cada célula, cada momento da tua vida.",
+    comments:63,
+    full:`<p><strong>Imagina ser completamente conhecido.</strong> Não apenas o teu nome, a tua aparência, ou a tua história — mas os teus pensamentos mais secretos, os teus medos mais profundos, as tuas alegrias mais puras. Agora imagina que, apesar de tudo isso, alguém te ama incondicionalmente. <em>Esse alguém é Deus.</em></p>
+    <p><strong>A Neurociência e Deus:</strong> O cérebro humano processa 11 milhões de bits de informação por segundo. Tem cerca de 86 mil milhões de neurónios, com 100 triliões de sinapses. Deus conhece cada um deles. O Salmo 139 afirma que Deus te formou no ventre materno, conheceu os teus dias antes de nascer.</p>
+    <blockquote style="border-left:3px solid rgba(232,169,48,0.5);padding:1rem 1.5rem;background:rgba(232,169,48,0.04);margin:1.2rem 0;font-style:italic;color:var(--ivory2);line-height:1.8;">
+    "Pois foste tu que formaste o meu interior; tu me teceste no ventre da minha mãe." — Salmos 139:13</blockquote>
+    <p><strong>A Epigenética e a Identidade:</strong> A ciência moderna descobriu que o ADN não é apenas código genético — é um arquivo de identidade extraordinariamente complexo, único para cada pessoa. Há 3,2 mil milhões de pares de bases no genoma humano. Nenhum ser humano jamais se repetirá. <em>Tu és único no cosmos.</em></p>
+    <p><strong>O Que Isto Significa:</strong> Deus não te criou em série. Ele pensou em ti especificamente — nos teus dons, na tua personalidade, no teu sorriso, na tua forma de pensar. A solidão que sentes, o vazio que procuras preencher — é o espaço que só Deus pode ocupar.</p>`
+  },
+  {
+    id:3,period:"day",time:"12:00",
+    book:"Mateus 5-7 — O Sermão do Monte",
+    title:"O Sermão da Montanha — A Maior Revolução Moral da História",
+    titleEn:"The Sermon on the Mount — History's Greatest Moral Revolution",
+    verse:'"Bem-aventurados os pobres de espírito, porque deles é o reino dos céus." — Mateus 5:3',
+    summary:"O Sermão do Monte de Jesus redefiniu a ética humana de um modo que nenhum filósofo antes ou depois igualou.",
+    comments:89,
+    full:`<p><strong>Há dois mil anos, um carpinteiro da Galileia proferiu um discurso que revolucionou para sempre a ética humana.</strong> Nenhum filósofo — Platão, Aristóteles, Confúcio, Sócrates — alcançou o impacto moral e civilizacional do Sermão do Monte.</p>
+    <p><strong>O Que Torna o Sermão do Monte Único:</strong></p>
+    <ul style="list-style:none;margin:1rem 0;">
+    <li style="padding:0.5rem 0 0.5rem 2rem;position:relative;border-bottom:1px solid rgba(232,169,48,0.06);"><span style="position:absolute;left:0;color:var(--gold);">✦</span> <strong>Amar os inimigos</strong> — revolucionário no mundo antigo e ainda hoje desafiante</li>
+    <li style="padding:0.5rem 0 0.5rem 2rem;position:relative;border-bottom:1px solid rgba(232,169,48,0.06);"><span style="position:absolute;left:0;color:var(--gold);">✦</span> <strong>Exaltação dos humildes</strong> — contra toda a lógica do poder humano</li>
+    <li style="padding:0.5rem 0 0.5rem 2rem;position:relative;border-bottom:1px solid rgba(232,169,48,0.06);"><span style="position:absolute;left:0;color:var(--gold);">✦</span> <strong>Pureza interior</strong> acima do conformismo exterior</li>
+    <li style="padding:0.5rem 0 0.5rem 2rem;position:relative;"><span style="position:absolute;left:0;color:var(--gold);">✦</span> <strong>O Pai-Nosso</strong> — a oração que mais palavras humanas já pronunciaram</li>
+    </ul>
+    <p><strong>Impacto Histórico:</strong> O Sermão do Monte inspirou diretamente: a abolição da escravatura (William Wilberforce), os direitos civis (Martin Luther King Jr.), a resistência não-violenta (Gandhi, inspirado por Jesus). A civilização ocidental e a própria Declaração dos Direitos Humanos são impensáveis sem este texto.</p>
+    <blockquote style="border-left:3px solid rgba(232,169,48,0.5);padding:1rem 1.5rem;background:rgba(232,169,48,0.04);margin:1.2rem 0;font-style:italic;color:var(--ivory2);line-height:1.8;">
+    "Não pode haver um guia melhor para a vida do que o Sermão do Monte." — Mahatma Gandhi</blockquote>
+    <p><em>Jesus não pregou um conjunto de regras — pregou uma transformação do coração.</em> Não "faças isto e aquilo" — mas "sê isto". Não conformidade externa, mas <strong>nova natureza interna</strong>.</p>`
+  },
+  {
+    id:4,period:"day",time:"15:00",
+    book:"Provérbios 3:5-6 — Tiago 1:5",
+    title:"A Sabedoria Divina — Quando a Ciência Encontra a Fé",
+    titleEn:"Divine Wisdom — When Science Meets Faith",
+    verse:'"Confia no Senhor de todo o teu coração e não te apoies no teu próprio entendimento." — Provérbios 3:5',
+    summary:"A surpreendente convergência entre a sabedoria bíblica e as descobertas mais avançadas da ciência moderna.",
+    comments:52,
+    full:`<p><strong>A Bíblia e a Ciência: Conflito ou Convergência?</strong> Durante séculos, foi ensinado que ciência e fé são inimigos irreconciliáveis. Mas os factos históricos dizem o contrário.</p>
+    <p><strong>Cientistas que eram Crentes Profundos:</strong></p>
+    <ul style="list-style:none;margin:1rem 0;">
+    <li style="padding:0.5rem 0 0.5rem 2rem;position:relative;border-bottom:1px solid rgba(232,169,48,0.06);"><span style="position:absolute;left:0;color:var(--gold);">✦</span> <strong>Isaac Newton</strong> — Escreveu mais sobre teologia do que sobre física</li>
+    <li style="padding:0.5rem 0 0.5rem 2rem;position:relative;border-bottom:1px solid rgba(232,169,48,0.06);"><span style="position:absolute;left:0;color:var(--gold);">✦</span> <strong>Gregor Mendel</strong> — Pai da genética, monge agostiniano</li>
+    <li style="padding:0.5rem 0 0.5rem 2rem;position:relative;border-bottom:1px solid rgba(232,169,48,0.06);"><span style="position:absolute;left:0;color:var(--gold);">✦</span> <strong>Georges Lemaître</strong> — Propôs a teoria do Big Bang, era padre católico</li>
+    <li style="padding:0.5rem 0 0.5rem 2rem;position:relative;"><span style="position:absolute;left:0;color:var(--gold);">✦</span> <strong>Francis Collins</strong> — Dirigiu o Projecto Genoma Humano, cristão devoto</li>
+    </ul>
+    <p><strong>O Que a Bíblia Sabia Antes da Ciência:</strong> Levítico 17:11 afirmou que "a vida da carne está no sangue" — 3000 anos antes da hematologia. Job 26:7 descreveu a Terra "suspensa sobre o nada" — quando toda a cosmologia antiga afirmava que a Terra assentava sobre objetos físicos. Isaías 40:22 fala do "círculo da Terra" séculos antes de Ptolomeu.</p>
+    <blockquote style="border-left:3px solid rgba(232,169,48,0.5);padding:1rem 1.5rem;background:rgba(232,169,48,0.04);margin:1.2rem 0;font-style:italic;color:var(--ivory2);line-height:1.8;">
+    "A ciência sem religião é manca; a religião sem ciência é cega." — Albert Einstein</blockquote>`
+  },
+  {
+    id:5,period:"night",time:"18:00",
+    book:"Salmos 91 — Isaías 43:1-3",
+    title:"Na Noite do Desespero: A Presença que Não Abandona",
+    titleEn:"In the Night of Despair: The Presence That Never Leaves",
+    verse:'"Quando passares pelas águas, eu estarei contigo." — Isaías 43:2',
+    summary:"Para quem atravessa a escuridão: Deus não promete a ausência de tempestades — promete estar nas tempestades.",
+    comments:112,
+    full:`<p><strong>A dor é real. O sofrimento é real. E Deus sabe disso.</strong> A Bíblia não é um livro de evasão da realidade — é o livro mais honesto alguma vez escrito sobre a condição humana. O Salmo 22 começa com "Deus meu, Deus meu, por que me abandonaste?" — as mesmas palavras de Jesus na cruz.</p>
+    <p><strong>O Problema do Sofrimento:</strong> Esta é a objeção mais séria à fé em Deus. "Se Deus é bom e todo-poderoso, por que existe sofrimento?" Mas há uma resposta profunda:</p>
+    <p>1. <strong>O sofrimento não é a última palavra.</strong> A ressurreição de Cristo é a declaração de que a morte e a dor não vencem.</p>
+    <p>2. <strong>Deus entrou no sofrimento.</strong> Na cruz, Deus não observou o sofrimento humano de longe — mergulhou nele completamente. Isso é único em todas as religiões do mundo.</p>
+    <p>3. <strong>O sofrimento pode transformar.</strong> Viktor Frankl, sobrevivente do Holocausto, descobriu que aqueles que encontravam significado no sofrimento sobreviviam. A fé fornece esse significado.</p>
+    <blockquote style="border-left:3px solid rgba(232,169,48,0.5);padding:1rem 1.5rem;background:rgba(232,169,48,0.04);margin:1.2rem 0;font-style:italic;color:var(--ivory2);line-height:1.8;">
+    "O que é necessário não é suportar o insuportável, mas encontrar o significado no insuportável." — Viktor Frankl</blockquote>
+    <p><strong>Para ti, nesta noite:</strong> Se estás num momento de dor — perda, abandono, doença, falha, solidão — sabe que estás em boa companhia. Davi escreveu os Salmos no desespero. Job lamentou no estrume. João da Cruz descreveu "a noite escura da alma". E todos encontraram Deus no outro lado.</p>`
+  },
+  {
+    id:6,period:"night",time:"20:00",
+    book:"João 11 — Romanos 8:28-39",
+    title:"A Ressurreição: O Facto Histórico que Mudou o Mundo",
+    titleEn:"The Resurrection: The Historical Fact That Changed the World",
+    verse:'"Eu sou a ressurreição e a vida. Quem crê em mim, ainda que morra, viverá." — João 11:25',
+    summary:"A ressurreição de Jesus não é mito — é o evento mais bem documentado da antiguidade. As evidências são esmagadoras.",
+    comments:95,
+    full:`<p><strong>Se a ressurreição de Jesus é falsa, o Cristianismo cai. Se é verdadeira, muda tudo.</strong> O apóstolo Paulo escreveu: "Se Cristo não ressuscitou, vã é a nossa pregação" (1 Coríntios 15:14). A honestidade desta afirmação é extraordinária.</p>
+    <p><strong>As Evidências Históricas da Ressurreição:</strong></p>
+    <ul style="list-style:none;margin:1rem 0;">
+    <li style="padding:0.5rem 0 0.5rem 2rem;position:relative;border-bottom:1px solid rgba(232,169,48,0.06);"><span style="position:absolute;left:0;color:var(--gold);">✦</span> <strong>O Túmulo Vazio:</strong> Nunca contestado pelos adversários de Jesus. Eles argumentaram que os discípulos tinham roubado o corpo — o que pressupõe que o túmulo estava vazio.</li>
+    <li style="padding:0.5rem 0 0.5rem 2rem;position:relative;border-bottom:1px solid rgba(232,169,48,0.06);"><span style="position:absolute;left:0;color:var(--gold);">✦</span> <strong>As Aparições:</strong> Paulo lista mais de 500 testemunhas oculares (1 Cor 15:6), escrito ~25 anos após o evento — quando a maioria ainda vivia e podia contestar.</li>
+    <li style="padding:0.5rem 0 0.5rem 2rem;position:relative;border-bottom:1px solid rgba(232,169,48,0.06);"><span style="position:absolute;left:0;color:var(--gold);">✦</span> <strong>A Transformação dos Discípulos:</strong> Pessoas que fugiram e negaram Jesus morreram como mártires pela ressurreição. Ninguém morre por uma mentira que sabe ser mentira.</li>
+    <li style="padding:0.5rem 0 0.5rem 2rem;position:relative;"><span style="position:absolute;left:0;color:var(--gold);">✦</span> <strong>A Conversão de Paulo e Tiago:</strong> Dois céticos — um perseguidor activo dos cristãos, um irmão de Jesus que não cria nele — tornaram-se crentes após ver Jesus ressuscitado.</li>
+    </ul>
+    <blockquote style="border-left:3px solid rgba(232,169,48,0.5);padding:1rem 1.5rem;background:rgba(232,169,48,0.04);margin:1.2rem 0;font-style:italic;color:var(--ivory2);line-height:1.8;">
+    "A ressurreição de Jesus é o evento mais bem atestado da antiguidade." — N.T. Wright, historiador de Oxford</blockquote>
+    <p><strong>Se Jesus ressuscitou, então:</strong> A morte não é o fim. O amor é mais forte que a morte. E cada palavra que Jesus disse é absolutamente digna de confiança.</p>`
+  },
+  {
+    id:7,period:"night",time:"22:00",
+    book:"Apocalipse 21-22",
+    title:"A Nova Criação — O Fim que É Um Começo",
+    titleEn:"The New Creation — The End That Is a Beginning",
+    verse:'"Eis que faço novas todas as coisas." — Apocalipse 21:5',
+    summary:"O livro do Apocalipse não é um livro de terror — é a mais gloriosa promessa já dada à humanidade.",
+    comments:78,
+    full:`<p><strong>O Apocalipse é o livro mais mal compreendido da Bíblia.</strong> Ele não é um manual de catástrofes — é uma carta de amor a pessoas perseguidas, escrita em linguagem simbólica, para dizer: <em>Deus vence. O amor vence. A justiça vence.</em></p>
+    <p><strong>A Visão Final:</strong> Apocalipse 21-22 descreve não um paraíso etéreo nas nuvens, mas uma <em>Nova Criação</em> — a terra renovada, o céu e a terra unidos, a presença de Deus habitando com os humanos.</p>
+    <p><strong>O Que a Escatologia Cristã Afirma:</strong></p>
+    <ul style="list-style:none;margin:1rem 0;">
+    <li style="padding:0.5rem 0 0.5rem 2rem;position:relative;border-bottom:1px solid rgba(232,169,48,0.06);"><span style="position:absolute;left:0;color:var(--gold);">✦</span> <strong>A ressurreição dos corpos</strong> — não a fuga do físico, mas a redenção do físico</li>
+    <li style="padding:0.5rem 0 0.5rem 2rem;position:relative;border-bottom:1px solid rgba(232,169,48,0.06);"><span style="position:absolute;left:0;color:var(--gold);">✦</span> <strong>A Nova Jerusalém</strong> — cidade cuja medida é a perfeição, cujas portas estão sempre abertas</li>
+    <li style="padding:0.5rem 0 0.5rem 2rem;position:relative;"><span style="position:absolute;left:0;color:var(--gold);">✦</span> <strong>"Não haverá mais morte, nem pranto, nem clamor, nem dor"</strong> — a abolição definitiva do sofrimento</li>
+    </ul>
+    <blockquote style="border-left:3px solid rgba(232,169,48,0.5);padding:1rem 1.5rem;background:rgba(232,169,48,0.04);margin:1.2rem 0;font-style:italic;color:var(--ivory2);line-height:1.8;">
+    "O Cristianismo afirma que o universo caminha não para o nada, mas para uma glorificação." — C.S. Lewis</blockquote>`
+  },
+  {
+    id:8,period:"night",time:"00:00",
+    book:"Salmos 46 — Filipenses 4:6-7",
+    title:"A Paz que Excede Todo o Entendimento",
+    titleEn:"The Peace That Surpasses All Understanding",
+    verse:'"E a paz de Deus, que excede todo o entendimento, guardará os vossos corações." — Filipenses 4:7',
+    summary:"No silêncio da meia-noite: a ciência da paz, a neurologia da oração, e por que o coração humano só descansa em Deus.",
+    comments:134,
+    full:`<p><strong>São Agostinho escreveu no séc. IV estas palavras que ainda ecoam:</strong> "O nosso coração está inquieto, até que repouse em Ti." Dezasseis séculos de neurociência, psicologia e filosofia depois — ainda não encontramos melhor resposta.</p>
+    <p><strong>A Neurologia da Oração:</strong> Estudos de neuroimagem (fMRI) mostram que a prática contemplativa e a oração ativam o córtex pré-frontal (associado ao bem-estar e à clareza), reduzem a amígdala (centro do medo), e aumentam a produção de serotonina e dopamina.</p>
+    <p><strong>A Psicologia da Fé:</strong> Metanálises de centenas de estudos (Harvard, Yale, Duke) mostram consistentemente que pessoas religiosas têm:</p>
+    <ul style="list-style:none;margin:1rem 0;">
+    <li style="padding:0.5rem 0 0.5rem 2rem;position:relative;border-bottom:1px solid rgba(232,169,48,0.06);"><span style="position:absolute;left:0;color:var(--gold);">✦</span> 29% menos probabilidade de depressão</li>
+    <li style="padding:0.5rem 0 0.5rem 2rem;position:relative;border-bottom:1px solid rgba(232,169,48,0.06);"><span style="position:absolute;left:0;color:var(--gold);">✦</span> 7 anos mais de esperança de vida</li>
+    <li style="padding:0.5rem 0 0.5rem 2rem;position:relative;"><span style="position:absolute;left:0;color:var(--gold);">✦</span> Significativamente mais resiliência em situações de crise</li>
+    </ul>
+    <blockquote style="border-left:3px solid rgba(232,169,48,0.5);padding:1rem 1.5rem;background:rgba(232,169,48,0.04);margin:1.2rem 0;font-style:italic;color:var(--ivory2);line-height:1.8;">
+    "O nosso coração está inquieto até que repouse em Ti, ó Senhor." — Santo Agostinho, Confissões 1:1</blockquote>
+    <p><strong>Para esta meia-noite:</strong> Se o teu coração está agitado, se os pensamentos não param, se a ansiedade é real — a Filipenses 4:6-7 oferece um método preciso: <em>não te preocupes com nada, apresenta tudo em oração, e a paz de Deus guardará o teu coração.</em> Não é magia — é uma prática espiritual com consequências reais.</p>`
+  }
+];
+
+// =====================================================
+// THEOLOGY CARDS
+// =====================================================
+const theoCards = [
+  {
+    icon:"🌌",
+    title:"Argumento Cosmológico — A Causa Primeira",
+    text:"O universo teve um começo. Tudo o que começa a existir tem uma causa. Logo, o universo teve uma causa. Essa causa deve ser atemporal, aespacial, imensamente poderosa e pessoal — o que os crentes chamam Deus.",
+    fact:"O Big Bang confirmou em 1927 (Lemaître) que o universo tem um início absoluto. A física quântica não pode contornar esta realidade: mesmo flutuações quânticas pressupõem tempo e leis físicas.",
+    detail:`<p><strong>O Argumento de Kalam (Al-Ghazali, século XI; William Lane Craig, século XX):</strong></p>
+    <p>1. Tudo o que começa a existir tem uma causa. <br>2. O universo começou a existir. <br>3. Logo, o universo tem uma causa.</p>
+    <p>A causa do universo deve ser: <strong>atemporal</strong> (exterior ao tempo), <strong>aespacial</strong> (exterior ao espaço), <strong>imensamente poderosa</strong> (capaz de criar toda a energia do cosmos) e <strong>pessoal</strong> (capaz de iniciar livremente a criação).</p>
+    <p>O físico Stephen Hawking admitiu: "O universo não pode ter criado a si mesmo de puro nada — as leis da física não podem existir antes do universo." A única saída racional é uma causa extracósmica.</p>`
+  },
+  {
+    icon:"⚙️",
+    title:"Argumento Teleológico — O Design do Universo",
+    text:"As constantes físicas do universo são ajustadas com uma precisão fantástica. Uma variação de 1 em 10⁶⁰ na força gravitacional tornaria a vida impossível. Isso não é coincidência.",
+    fact:"Roger Penrose (Prémio Nobel, 2020) calculou que a 'baixa entropia' do Big Bang tem uma probabilidade de 1 em 10^(10^123) — um número tão grande que é praticamente impossível de ser acidental.",
+    detail:`<p><strong>As Constantes Físicas Ajustadas:</strong></p>
+    <p>Os físicos identificaram pelo menos 20 constantes fundamentais do universo que, se alteradas minimamente, tornaria o universo estéril:</p>
+    <p>• A <strong>força gravitacional</strong>: 1 parte em 10⁶⁰ de variação eliminaria estrelas<br>
+    • A <strong>constante cosmológica</strong>: 1 parte em 10¹²⁰ de variação colapsa o universo<br>
+    • A <strong>razão entre forças nucleares e eletromagnéticas</strong>: alterar ligeiramente tornaria o carbono — base da vida — impossível</p>
+    <p>O físico ateu Fred Hoyle, depois de calcular estas probabilidades, declarou: "Um intelecto superinteligente monkerou com as leis da física." O astrónomo Paul Davies escreveu: "A impressão de design é esmagadora."</p>`
+  },
+  {
+    icon:"🧠",
+    title:"Argumento da Consciência — O Mistério Duro",
+    text:"A consciência subjectiva — o facto de que 'há algo que é ser tu' — não pode ser explicada por neurónios e sinapses. O 'problema difícil da consciência' é a maior crise do materialismo filosófico.",
+    fact:"David Chalmers (filósofo ateu da Universidade de Nova Iorque) admite: 'Nenhuma teoria física do cérebro explica por que existe experiência subjectiva.' Isto sugere que a mente é mais do que matéria.",
+    detail:`<p><strong>O Problema Difícil da Consciência (David Chalmers, 1995):</strong></p>
+    <p>Os neurocientistas podem explicar <em>como</em> o cérebro processa informação. Mas não podem explicar <em>por que</em> esse processamento é acompanhado de experiência subjectiva — a sensação da cor vermelha, o sabor do café, o amor.</p>
+    <p>A consciência é o fenómeno mais íntimo e óbvio que existe — e o mais inexplicável pelo materialismo. Se somos apenas matéria, por que existe a experiência interior? A Bíblia afirma que o ser humano foi feito à <em>imago Dei</em> — imagem de Deus — explicando a nossa singularidade consciente.</p>`
+  },
+  {
+    icon:"📜",
+    title:"Argumento da Moralidade Objectiva",
+    text:"Se Deus não existe, a moralidade é apenas uma construção social ou evolutiva. Mas todos os seres humanos reconhecem que certas coisas (tortura de inocentes, genocídio) são objectivamente erradas — não apenas culturalmente desagradáveis.",
+    fact:"O filósofo ateu J.L. Mackie admitiu que se valores morais objectivos existem, eles constituem 'evidência prima facie para a existência de Deus'. O consenso moral universal da humanidade aponta para uma fonte transcendente.",
+    detail:`<p><strong>O Argumento Moral de C.S. Lewis:</strong></p>
+    <p>C.S. Lewis, ex-ateu e professor de Oxford, argumentou: "Há uma Lei da Natureza Moral que todos os humanos conhecem intuitivamente e que nenhuma evolução pode explicar completamente. Toda a gente sabe que mentir, trair, matar inocentes é errado — não apenas impráticos, mas genuinamente errados."</p>
+    <p>Se valores morais objectivos existem (e todos agimos como se existissem), precisam de uma base objectiva — um Ser que é a fonte do Bem. Os cristãos chamam-lhe Deus. O filósofo ateu William Rowe admitiu: "O argumento moral é o mais forte a favor da existência de Deus."</p>`
+  },
+  {
+    icon:"📖",
+    title:"A Bíblia — O Livro Mais Verificado da História",
+    text:"A Bíblia é o texto mais manuscrito, mais traduzido e mais estudado da história humana. Com mais de 5.800 manuscritos gregos do Novo Testamento, supera qualquer outro texto antigo em dezenas de vezes.",
+    fact:"A morte do Mar Morto (1947) confirmou que os manuscritos do Antigo Testamento foram transmitidos com uma precisão de 99,5% ao longo de mil anos — sem alterações substanciais, refutando a teoria de 'corrupção do texto'.",
+    detail:`<p><strong>A Arqueologia Confirma a Bíblia:</strong></p>
+    <p>• A <strong>Piscina de Betesda</strong> (João 5) foi descoberta em 1956 exatamente como João a descreve — com cinco pórticos, no local indicado<br>
+    • O <strong>Ossuário de Caifás</strong> foi encontrado em 1990 — o Sumo Sacerdote que julgou Jesus<br>
+    • A <strong>Inscrição de Pôncio Pilatos</strong> encontrada em Cesareia em 1961<br>
+    • Mais de 50 figuras históricas mencionadas no Novo Testamento foram confirmadas arqueologicamente</p>
+    <p>O arqueólogo Nelson Glueck afirmou: "Pode ser declarado categoricamente que nenhuma descoberta arqueológica alguma vez contradisse uma referência bíblica."</p>`
+  },
+  {
+    icon:"🔮",
+    title:"A Profecia Bíblica — Previsões Cumpridas",
+    text:"A Bíblia contém centenas de profecias específicas cumpridas historicamente — incluindo o nascimento de Jesus em Belém, a destruição de Jerusalém em 70 DC, e o regresso de Israel à sua terra em 1948.",
+    fact:"A probabilidade de apenas 8 profecias sobre Jesus serem cumpridas por coincidência foi calculada pelo matemático Peter Stoner em 1 em 10^17 — equivalente a cobrir o estado do Texas com moedas de 50 centavos, deixar uma marcada, e um homem vendado escolhê-la à primeira tentativa.",
+    detail:`<p><strong>Exemplos de Profecias Cumpridas:</strong></p>
+    <p>• <strong>Miqueias 5:2</strong> (~700 aC): "De ti, Belém, sairá aquele que há de reinar em Israel" — cumprido no nascimento de Jesus<br>
+    • <strong>Zacarias 9:9</strong> (~520 aC): O Messias entraria em Jerusalém num jumento — cumprido na entrada triunfal<br>
+    • <strong>Salmos 22</strong> (~1000 aC): Descreve a crucificação com detalhe preciso — escrito 500 anos antes da crucificação ser inventada pelos persas<br>
+    • <strong>Isaías 53</strong> (~700 aC): O Servo Sofredor — toda a vida e morte de Jesus descrita em detalhe<br>
+    • <strong>Ezequiel 37</strong> (~580 aC): Previu o renascimento de Israel como nação — cumprido em 1948</p>`
+  }
+];
+
+// =====================================================
+// LIFE / GOD / FAITH BLOCKS
+// =====================================================
+const lifeBlocks = [
+  {
+    num:"I",
+    title:"O Que É a VIDA? — A Questão Mais Fundamental",
+    text:`<p>A biologia define a vida como: organização, metabolismo, crescimento, adaptação, resposta ao ambiente e reprodução. Mas esta definição captura <em>mecanismos</em>, não <em>significado</em>.</p>
+    <p><strong>A Questão que a Ciência Não Pode Responder:</strong> Por que existe algo em vez de nada? Por que existe vida consciente? Por que importa algo? O físico Richard Feynman disse: "A ciência explica o como, não o porquê. O porquê é a questão mais profunda."</p>
+    <div class="quote-block">"Não me interessa apenas como o universo funciona — interessa-me por que existe, e para que serve." <cite>— Stephen Hawking</cite></div>
+    <p><strong>A Resposta Cristã:</strong> A vida não é um acidente cósmico — é um presente deliberado de um Deus pessoal. "Eu vim para que tenham vida, e a tenham em abundância" (João 10:10). A vida tem valor intrínseco porque o seu Criador lhe conferiu valor.</p>
+    <p><strong>Facto Extraordinário:</strong> A probabilidade de a primeira célula viva surgir por processos aleatórios é de 1 em 10^40.000 — um número tão grande que excede o número de átomos do universo observável (10^80) por uma margem astronómica. O biólogo Fred Hoyle comparou a probabilidade ao "furacão que atravessa um cemitério de aviões e monta um Boeing 747".</p>
+    <span class="proof-badge">Bioquímica</span><span class="proof-badge">Filosofia</span><span class="proof-badge">Teologia</span>`,
+  },
+  {
+    num:"II",
+    title:"Quem É DEUS? — Além dos Mal-Entendidos",
+    text:`<p><strong>O maior equívoco sobre Deus:</strong> Muitas pessoas rejeitam uma caricatura de Deus — um velhinho vingativo no céu — não o Deus que a Bíblia e os maiores teólogos descrevem.</p>
+    <p>O Deus bíblico é:</p>
+    <ul class="fact-list">
+    <li><strong>Eterno e atemporal</strong> — não criado, auto-existente, fonte de todo o ser</li>
+    <li><strong>Omnisciente</strong> — conhece todos os possíveis e o actual, incluindo o futuro livre</li>
+    <li><strong>Omnipotente</strong> — todo-poderoso, limitado apenas pelo seu próprio carácter perfeito</li>
+    <li><strong>Omnipresente</strong> — presente em todos os lugares, não contido pelo espaço</li>
+    <li><strong>Plenamente Bom</strong> — a bondade não é uma qualidade que Deus tem — é o que Ele é</li>
+    <li><strong>Pessoal</strong> — não uma força, mas uma Pessoa que conhece, ama, comunica e age</li>
+    <li><strong>Trino</strong> — Pai, Filho e Espírito: uma essência, três pessoas — o modelo do amor eterno</li>
+    </ul>
+    <div class="quote-block">"Deus é aquele que, por definição, é o maior ser concebível. Se existe apenas na mente, então algo maior pode ser concebido — que existe na realidade. Logo, Deus deve existir." <cite>— Argumento Ontológico, Santo Anselmo (1077)</cite></div>
+    <p><strong>A Encarnação:</strong> O facto mais radical de toda a teologia é que esse Deus eterno e infinito entrou na sua criação como ser humano — nasceu, cresceu, teve fome, sofreu, morreu. Nenhuma outra religião osa dizer isto.</p>
+    <span class="proof-badge">Filosofia</span><span class="proof-badge">Teologia Sistemática</span><span class="proof-badge">Cristologia</span>`,
+  },
+  {
+    num:"III",
+    title:"O Que É a FÉ? — Não É Cegueira",
+    text:`<p><strong>O maior mito sobre a fé cristã:</strong> "Fé é acreditar sem razão, contra a evidência." Isto é filosoficamente incorreto e historicamente inexato.</p>
+    <p>O teólogo Alvin Plantinga (considerado o filósofo cristão mais influente do séc. XX) mostrou que a fé em Deus é uma <em>crença básica justificada</em> — tão racional quanto a crença nas outras mentes, no passado, ou na fiabilidade dos sentidos. Ninguém "prova" que outras mentes existem — mas é racional acreditar nisso.</p>
+    <p><strong>Fé Bíblica:</strong> O grego <em>pistis</em> (fé) significa confiança baseada em evidência — não crença cega. Hebreus 11:1 define fé como "certeza das coisas que se esperam, convicção das que não se veem" — certeza, não mera esperança.</p>
+    <div class="quote-block">"Era mais fácil para mim aceitar a existência de Deus do que explicar o universo sem Ele." <cite>— Isaac Newton</cite></div>
+    <p><strong>A Fé Transforma:</strong> Estudos longitudinais mostram que a fé genuína (não religiosa, mas pessoal) transforma o carácter, a ética, as relações, a saúde mental. A neuroplasticidade do cérebro muda com práticas contemplativas. A fé não é ilusão — é uma realidade transformadora.</p>
+    <p><strong>Para os Que Duvidam:</strong> A dúvida não é o oposto da fé — é a fé a crescer. Os maiores crentes da história tiveram dúvidas intensas. O Salmo 88 termina sem resolução. Tomé duvidou e Jesus não o rejeitou. <em>As tuas perguntas são bem-vindas.</em></p>
+    <span class="proof-badge">Epistemologia</span><span class="proof-badge">Psicologia</span><span class="proof-badge">Neurociência</span>`,
+  }
+];
+
+// =====================================================
+// YOUTH CARDS
+// =====================================================
+const youthCards = [
+  {emoji:"🤔",title:"Posso Questionar Deus?",text:"Absolutamente sim. Abraão discutiu com Deus. Jó o acusou. O Saltério está cheio de lamentos e perguntas. Um Deus que não pode ser questionado não merece a tua fé. A fé real nasce de busca honesta, não de submissão cega."},
+  {emoji:"💔",title:"E Se Eu Falhar?",text:"A Bíblia é o livro de pessoas que falharam. Pedro negou Jesus três vezes. Paulo foi um perseguidor. David cometeu adultério e homicídio. A mensagem central do Evangelho é: a graça de Deus é maior que qualquer falha. Tu não és o teu pior momento."},
+  {emoji:"🏳️‍🌈",title:"E a Sexualidade?",text:"Jesus nunca mencionou orientação sexual — mas disse muito sobre amor, dignidade e não julgar. A Igreja tem uma história de falhas nesta área. A resposta cristã autêntica começa com: toda pessoa é feita à imagem de Deus e merece dignidade absoluta. O diálogo é necessário e urgente."},
+  {emoji:"🔬",title:"Ciência vs Fé?",text:"Falso dilema. Os maiores cientistas da história (Newton, Galileu, Mendel, Lemaître) eram crentes. A ciência estuda o como; a fé aborda o porquê. São linguagens complementares, não concorrentes. 97% dos físicos mais citados da história eram crentes."},
+  {emoji:"😰",title:"A Ansiedade e a Fé",text:"A ansiedade é real — biologicamente, psicologicamente real. A Bíblia não nega isso. 'Não andeis ansiosos por coisa alguma' (Fil 4:6) não é uma ordem de suprimir emoções — é um convite a transferir o peso. Estudos mostram que a oração e a contemplação reduzem cortisol e activam o sistema parassimpático."},
+  {emoji:"🌍",title:"Por Que Há Injustiça?",text:"Esta é a pergunta mais séria. A resposta cristã: Deus é o único que levou a injustiça tão a sério que entrou no mundo para a confrontar na cruz. E a promessa escatológica é que toda injustiça será julgada. A fé não é indiferença à injustiça — é a maior motivação para combatê-la."},
+  {emoji:"📱",title:"Deus e a Era Digital",text:"O vazio que o scroll infinito do Instagram não consegue preencher, que a cultura da performance não consegue satisfazer — esse vazio tem um nome: é a sede de Deus. Agostinho escreveu isto em 400 DC mas nunca foi mais actual: 'fizeste-nos para Ti, e o nosso coração está inquieto.'"},
+  {emoji:"🧬",title:"A Evolução Contradiz o Génesis?",text:"A maioria dos teólogos sérios hoje distingue entre o que Génesis ensina (Deus criou, a criação é boa, o ser humano tem dignidade especial) e como ensina (género literário antigo, não manual de ciências). Francis Collins, director do Genoma Humano, é cristão e evolucionista — e vê compatibilidade plena."},
+];
+
+// =====================================================
+// RELIGIONS
+// =====================================================
+const religions = [
+  {icon:"✝️",name:"Cristianismo",text:"2,4 mil milhões de crentes. Fé no Deus Trino, na encarnação de Jesus Cristo, na sua morte e ressurreição como redenção da humanidade. A maior e mais difundida tradição religiosa da história.",bridge:"Ponto de contacto: O amor incondicional de Deus e a busca pela redenção são universais."},
+  {icon:"☪️",name:"Islão",text:"1,9 mil milhões de crentes. Fé no Deus único (Allah), nos profetas, no Alcorão como revelação final e em Maomé como último profeta. O Islão honra Jesus como profeta e messias.",bridge:"Ponto de contacto: O monoteísmo radical, a oração, a compaixão e a justiça social são valores partilhados."},
+  {icon:"✡️",name:"Judaísmo",text:"14 milhões de crentes. A tradição abraâmica original. A Torá como revelação divina, a aliança com Abraão, a espera do Messias. O Novo Testamento é incompreensível sem o Antigo.",bridge:"Ponto de contacto: O Deus da criação e da história, a santidade da vida e da justiça são fundamentos comuns."},
+  {icon:"🕉️",name:"Hinduísmo",text:"1,2 mil milhões de crentes. Sistema filosófico e espiritual diversificado — do monoteísmo ao panteísmo. Karma, dharma, reencarnação. Uma das tradições mais antigas do mundo.",bridge:"Ponto de contacto: A busca pela transcendência, pelo sagrado, e a ligação entre o humano e o divino."},
+  {icon:"☸️",name:"Budismo",text:"500 milhões de crentes. Ensinamentos de Siddharta Gautama sobre o sofrimento, a impermanência e o caminho óctuplo para a iluminação. Variadíssimo — do Theravada ao Zen.",bridge:"Ponto de contacto: A compaixão, a humildade, a contemplação e o alívio do sofrimento são valores profundamente cristãos."},
+  {icon:"🌟",name:"Religiosidade Africana",text:"Sistemas espirituais de centenas de culturas — Ubuntu, Candomblé, culto aos antepassados, força vital. Profundamente enraizados na criação, na comunidade e na transcendência.",bridge:"Ponto de contacto: O senso de sagrado no quotidiano, a comunidade como lugar do divino, e o respeito pela vida."},
+  {icon:"🌿",name:"Espiritualidade Indígena",text:"Tradições de povos originários dos cinco continentes. Reverência pela natureza como criação sagrada, espiritualidade incorporada, consciência ecológica profunda.",bridge:"Ponto de contacto: A criação como boa e sagrada é um ensinamento bíblico central (Génesis 1)."},
+  {icon:"❓",name:"Agnosticismo & Ateísmo",text:"Posições que questionam ou rejeitam a crença em Deus. Representam buscas honestas por razão e evidência. O diálogo respeitoso é essencial e enriquecedor para todas as partes.",bridge:"Ponto de contacto: A busca por verdade, honestidade intelectual e ética são valores que crentes e não-crentes partilham."}
+];
+
+// =====================================================
+// BIBLE BOOKS
+// =====================================================
+const bibleBooks = [
+  {a:"Gn",n:"Génesis",t:"AT"},{a:"Ex",n:"Êxodo",t:"AT"},{a:"Lv",n:"Levítico",t:"AT"},
+  {a:"Nm",n:"Números",t:"AT"},{a:"Dt",n:"Deuteronómio",t:"AT"},{a:"Js",n:"Josué",t:"AT"},
+  {a:"Jz",n:"Juízes",t:"AT"},{a:"Rt",n:"Rute",t:"AT"},{a:"1Sm",n:"1 Samuel",t:"AT"},
+  {a:"2Sm",n:"2 Samuel",t:"AT"},{a:"1Rs",n:"1 Reis",t:"AT"},{a:"2Rs",n:"2 Reis",t:"AT"},
+  {a:"1Cr",n:"1 Crónicas",t:"AT"},{a:"2Cr",n:"2 Crónicas",t:"AT"},{a:"Ed",n:"Esdras",t:"AT"},
+  {a:"Ne",n:"Neemias",t:"AT"},{a:"Et",n:"Ester",t:"AT"},{a:"Jó",n:"Jó",t:"AT"},
+  {a:"Sl",n:"Salmos",t:"AT"},{a:"Pv",n:"Provérbios",t:"AT"},{a:"Ec",n:"Eclesiastes",t:"AT"},
+  {a:"Ct",n:"Cântico",t:"AT"},{a:"Is",n:"Isaías",t:"AT"},{a:"Jr",n:"Jeremias",t:"AT"},
+  {a:"Lm",n:"Lamentações",t:"AT"},{a:"Ez",n:"Ezequiel",t:"AT"},{a:"Dn",n:"Daniel",t:"AT"},
+  {a:"Os",n:"Oseias",t:"AT"},{a:"Jl",n:"Joel",t:"AT"},{a:"Am",n:"Amós",t:"AT"},
+  {a:"Ml",n:"Malaquias",t:"AT"},{a:"Mt",n:"Mateus",t:"NT"},{a:"Mc",n:"Marcos",t:"NT"},
+  {a:"Lc",n:"Lucas",t:"NT"},{a:"Jo",n:"João",t:"NT"},{a:"At",n:"Atos",t:"NT"},
+  {a:"Rm",n:"Romanos",t:"NT"},{a:"1Co",n:"1 Coríntios",t:"NT"},{a:"2Co",n:"2 Coríntios",t:"NT"},
+  {a:"Gl",n:"Gálatas",t:"NT"},{a:"Ef",n:"Efésios",t:"NT"},{a:"Fp",n:"Filipenses",t:"NT"},
+  {a:"Cl",n:"Colossenses",t:"NT"},{a:"1Ts",n:"1 Tessalonicenses",t:"NT"},{a:"2Ts",n:"2 Tessalonicenses",t:"NT"},
+  {a:"1Tm",n:"1 Timóteo",t:"NT"},{a:"2Tm",n:"2 Timóteo",t:"NT"},{a:"Tt",n:"Tito",t:"NT"},
+  {a:"Fm",n:"Filémon",t:"NT"},{a:"Hb",n:"Hebreus",t:"NT"},{a:"Tg",n:"Tiago",t:"NT"},
+  {a:"1Pe",n:"1 Pedro",t:"NT"},{a:"2Pe",n:"2 Pedro",t:"NT"},{a:"1Jo",n:"1 João",t:"NT"},
+  {a:"2Jo",n:"2 João",t:"NT"},{a:"3Jo",n:"3 João",t:"NT"},{a:"Jd",n:"Judas",t:"NT"},
+  {a:"Ap",n:"Apocalipse",t:"NT"}
+];
+
+// =====================================================
+// SCHEDULE
+// =====================================================
+const schedule = [
+  {t:"06:00",title:"No Princípio Era o Verbo",speaker:"Pr. Emmanuel Kasongo",lang:"Português / Lingála",period:"day"},
+  {t:"09:00",title:"Deus Conhece-te",speaker:"Pastora Maria Kiluanje",lang:"Português / Kikongo",period:"day"},
+  {t:"12:00",title:"O Sermão do Monte",speaker:"Bishop João Mwenze",lang:"Português / Francês",period:"day"},
+  {t:"15:00",title:"A Sabedoria Divina",speaker:"Dr. Samuel Banda",lang:"Inglês / Kiswahili",period:"day"},
+  {t:"18:00",title:"Na Noite do Desespero",speaker:"Pr. Emmanuel Kasongo",lang:"Português / Kikongo",period:"night"},
+  {t:"20:00",title:"A Ressurreição — O Facto",speaker:"Pastora Maria Kiluanje",lang:"Português / Espanhol",period:"night"},
+  {t:"22:00",title:"A Nova Criação",speaker:"Bishop João Mwenze",lang:"Francês / Inglês",period:"night"},
+  {t:"00:00",title:"A Paz que Excede o Entendimento",speaker:"Dr. Samuel Banda",lang:"Português / Árabe",period:"night"},
+];
+
+// =====================================================
+// INITIAL COMMENTS
+// =====================================================
+let comments = [
+  {name:"Irmã Fatima Nkosi",lang:"Português",text:"A pregação sobre a ressurreição mudou a minha visão completamente. Nunca tinha pensado nos factos históricos por detrás da fé. Obrigada!",time:"Hoje — 08:45",likes:23},
+  {name:"Brother James Okafor",lang:"English",text:"The sermon on suffering was the most honest thing I've ever heard in a religious context. God didn't promise absence of pain, but presence in pain. Beautiful.",time:"Today — 19:32",likes:41},
+  {name:"Frère Antoine Lubamba",lang:"Français",text:"La preuve cosmologique m'a ouvert les yeux. Je n'avais jamais réalisé que le Big Bang était une confirmation et non une réfutation de la création.",time:"Aujourd'hui — 14:15",likes:17},
+  {name:"Irmão Paulo Kiambote",lang:"Kikongo",text:"Ditomba dia Masamu 139 ke bika moyo wanga. Nzambi wazaba mono — au ku ntima! Amina!",time:"Lelo — 21:00",likes:35},
+  {name:"Sister Amina Hassan",lang:"Kiswahili",text:"Nimefurahi sana kupata tovuti hii. Mahubiri ya usiku yanigusa moyo. Mungu abariki waandaji wote.",time:"Leo — 22:45",likes:28},
+];
+
+// =====================================================
+// STATE
+// =====================================================
+let curLang = "pt";
+let mainPlaying = false, mainProg = 0, mainInt = null;
+let cardStates = {};
+let curModalSermon = null;
+
+// =====================================================
+// COSMOS CANVAS
+// =====================================================
+function initCosmos(){
+  const c = document.getElementById('cosmosCanvas');
+  const ctx = c.getContext('2d');
+  let W, H, stars = [], nebulas = [];
+  
+  function resize(){
+    W = c.width = window.innerWidth;
+    H = c.height = window.innerHeight;
+  }
+  
+  function mkStars(){
+    stars = [];
+    for(let i=0;i<220;i++){
+      stars.push({
+        x:Math.random()*W, y:Math.random()*H,
+        r:Math.random()*1.4+0.2,
+        a:Math.random(),
+        speed:Math.random()*0.003+0.001,
+        phase:Math.random()*Math.PI*2
+      });
+    }
+  }
+  
+  function mkNebulas(){
+    nebulas = [];
+    const cols = ['rgba(232,169,48,','rgba(123,13,30,','rgba(26,53,96,','rgba(80,40,120,'];
+    for(let i=0;i<5;i++){
+      nebulas.push({
+        x:Math.random()*W, y:Math.random()*H,
+        r:Math.random()*250+100,
+        c:cols[Math.floor(Math.random()*cols.length)],
+        a:Math.random()*0.06+0.02
+      });
+    }
+  }
+  
+  let t = 0;
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    // nebulas
+    nebulas.forEach(n=>{
+      const g = ctx.createRadialGradient(n.x,n.y,0,n.x,n.y,n.r);
+      g.addColorStop(0, n.c+n.a+')');
+      g.addColorStop(1, n.c+'0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(n.x,n.y,n.r,0,Math.PI*2);
+      ctx.fill();
+    });
+    // stars
+    t += 0.01;
+    stars.forEach(s=>{
+      const a = 0.3 + 0.7*(0.5+0.5*Math.sin(t*s.speed*100+s.phase));
+      ctx.fillStyle = `rgba(255,248,220,${a})`;
+      ctx.beginPath();
+      ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+      ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  
+  resize();mkStars();mkNebulas();draw();
+  window.addEventListener('resize',()=>{resize();mkStars();mkNebulas();});
+}
+
+// =====================================================
+// CLOCK & PERIOD
+// =====================================================
+function updateClock(){
+  const n = new Date();
+  const h = n.getHours(), m = n.getMinutes(), s = n.getSeconds();
+  const pad = v=>String(v).padStart(2,'0');
+  document.getElementById('clockLive').textContent = `🕐 ${pad(h)}:${pad(m)}:${pad(s)}`;
+  const isDay = h>=6 && h<18;
+  document.getElementById('pDay').classList.toggle('active',isDay);
+  document.getElementById('pNight').classList.toggle('active',!isDay);
+  document.getElementById('pdotDay').classList.toggle('active',isDay);
+  document.getElementById('pdotNight').classList.toggle('active',!isDay);
+  document.getElementById('liveLabel').textContent = isDay
+    ? '🔴 AO VIVO — Pregação Diurna' : '🌙 AO VIVO — Pregação Noturna';
+  // sched highlight
+  const hStr = pad(h)+':00';
+  document.querySelectorAll('#schedBody tr').forEach(tr=>{
+    const td = tr.querySelector('td');
+    tr.classList.toggle('sched-active', td && td.textContent.trim()===hStr);
+  });
+}
+
+// =====================================================
+// TRANSLATIONS
+// =====================================================
+function applyLang(code){
+  curLang = code;
+  const T = LANGS[code];
+  if(!T) return;
+  document.documentElement.lang = code;
+  document.documentElement.dir = T.dir||'ltr';
+  // Update all data-t elements
+  document.querySelectorAll('[data-t]').forEach(el=>{
+    const k = el.getAttribute('data-t');
+    if(T[k]) el.textContent = T[k];
+  });
+  // Placeholders
+  document.querySelectorAll('[data-t-ph]').forEach(el=>{
+    const k = el.getAttribute('data-t-ph');
+    if(T[k]) el.placeholder = T[k];
+  });
+  // Hero verse
+  if(T.hero_verse){
+    const hv = document.getElementById('heroVerseText');
+    const hc = document.getElementById('heroVerseCite');
+    if(hv) hv.textContent = T.hero_verse;
+    if(hc) hc.textContent = T.hero_verse_cite||'';
+  }
+  if(T.live_title) document.getElementById('liveSTitle').textContent = T.live_title;
+  if(T.footer_verse) document.getElementById('footerVerse').textContent = T.footer_verse;
+  document.getElementById('curLangName').textContent = T.name;
+  // Update hero lang buttons
+  document.querySelectorAll('.lang-flag-btn').forEach(b=>{
+    b.classList.toggle('active', b.getAttribute('data-lang')===code);
+  });
+  document.querySelectorAll('.lang-opt').forEach(b=>{
+    b.classList.toggle('sel', b.getAttribute('data-lang')===code);
+  });
+}
+
+// =====================================================
+// BUILD MAIN WAVEFORM
+// =====================================================
+function buildMainWF(){
+  const wf = document.getElementById('mainWF');
+  const hts = [6,10,18,28,42,54,60,58,50,40,30,44,56,60,58,48,36,24,16,22,34,50,60,56,46,34,20,28,44,58,60,54,40,26,14,10,18,30,46,56,60,50,38,24,12,8,16,28];
+  hts.forEach((h,i)=>{
+    const b = document.createElement('div');
+    b.className='mwb';
+    b.style.setProperty('--h',h+'px');
+    b.style.setProperty('--d',(0.7+(i%7)*0.18)+'s');
+    b.style.setProperty('--del',(i*0.04)+'s');
+    wf.appendChild(b);
+  });
+}
+
+function buildMiniWF(container){
+  const hts=[3,5,8,12,9,15,12,8,5,10,14,9,6,4,7];
+  hts.forEach((h,i)=>{
+    const b=document.createElement('div');
+    b.className='mib';
+    b.style.setProperty('--h',h+'px');
+    b.style.setProperty('--d',(0.7+(i%5)*0.2)+'s');
+    b.style.setProperty('--del',(i*0.07)+'s');
+    container.appendChild(b);
+  });
+}
+
+// =====================================================
+// MAIN PLAYER
+// =====================================================
+function toggleMain(){
+  mainPlaying=!mainPlaying;
+  const btn=document.getElementById('bigPlay');
+  const bars=document.querySelectorAll('.mwb');
+  if(mainPlaying){
+    btn.textContent='⏸';btn.classList.add('playing');
+    bars.forEach(b=>b.classList.add('play'));
+    mainInt=setInterval(()=>{
+      mainProg=Math.min(mainProg+0.22,100);
+      document.getElementById('mainProgFill').style.width=mainProg+'%';
+      const s=Math.floor(mainProg*27);
+      const mm=Math.floor(s/60),ss=String(s%60).padStart(2,'0');
+      document.getElementById('mainTimerTxt').textContent=`${mm}:${ss} / 45:00`;
+      if(mainProg>=100){mainProg=0;clearInterval(mainInt);mainPlaying=false;btn.textContent='▶';btn.classList.remove('playing');bars.forEach(b=>b.classList.remove('play'));}
+    },250);
+  } else {
+    btn.textContent='▶';btn.classList.remove('playing');
+    bars.forEach(b=>b.classList.remove('play'));
+    clearInterval(mainInt);
+  }
+}
+
+function seekMain(e){
+  const r=e.currentTarget.getBoundingClientRect();
+  mainProg=((e.clientX-r.left)/r.width)*100;
+  document.getElementById('mainProgFill').style.width=mainProg+'%';
+}
+
+// =====================================================
+// CARD PLAYERS
+// =====================================================
+function toggleCard(id,ev){
+  ev.stopPropagation();
+  if(cardStates[id]){stopCard(id);}
+  else{Object.keys(cardStates).forEach(k=>stopCard(k));startCard(id);}
+}
+
+function startCard(id){
+  cardStates[id]={p:0,int:null};
+  const btn=document.getElementById('cp-'+id);
+  const bars=document.querySelectorAll('#cw-'+id+' .mib');
+  btn.textContent='⏸';btn.classList.add('playing');
+  bars.forEach(b=>b.classList.add('play'));
+  cardStates[id].int=setInterval(()=>{
+    cardStates[id].p=Math.min(cardStates[id].p+0.4,100);
+    const pf=document.getElementById('cpf-'+id);
+    if(pf)pf.style.width=cardStates[id].p+'%';
+    const s=Math.floor(cardStates[id].p*0.6);
+    const el=document.getElementById('ct-'+id);
+    if(el)el.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+    if(cardStates[id].p>=100)stopCard(id);
+  },200);
+}
+
+function stopCard(id){
+  if(!cardStates[id])return;
+  clearInterval(cardStates[id].int);delete cardStates[id];
+  const btn=document.getElementById('cp-'+id);
+  const bars=document.querySelectorAll('#cw-'+id+' .mib');
+  if(btn){btn.textContent='▶';btn.classList.remove('playing');}
+  bars.forEach(b=>b.classList.remove('play'));
+}
+
+// =====================================================
+// RENDER SERMONS
+// =====================================================
+function renderSermons(){
+  const dg=document.getElementById('dayGrid');
+  const ng=document.getElementById('nightGrid');
+  dg.innerHTML='';ng.innerHTML='';
+  sermons.forEach(s=>{
+    const card=mkSermonCard(s);
+    (s.period==='day'?dg:ng).appendChild(card);
+  });
+}
+
+function mkSermonCard(s){
+  const div=document.createElement('div');
+  div.className='scard';
+  div.innerHTML=`
+  <div class="scard-top">
+    <div class="scard-meta">${s.time} — ${s.book}</div>
+    <span class="badge ${s.period==='day'?'badge-day':'badge-night'}">${s.period==='day'?'☀️ Diurno':'🌙 Noturno'}</span>
+  </div>
+  <div class="scard-title">${s.title}</div>
+  <div class="scard-verse">${s.verse}</div>
+  <div class="mini-player">
+    <div class="mini-controls">
+      <button class="mini-play" id="cp-${s.id}" onclick="toggleCard(${s.id},event)">▶</button>
+      <div class="mini-info">
+        <div class="mini-label">${s.title.substring(0,40)}...</div>
+        <div class="mini-prog" onclick="event.stopPropagation()"><div class="mini-prog-fill" id="cpf-${s.id}"></div></div>
+      </div>
+      <span class="mini-timer" id="ct-${s.id}">0:00</span>
+    </div>
+    <div class="mini-wave" id="cw-${s.id}"></div>
+  </div>
+  <div class="scard-footer">
+    <div class="btns-row">
+      <button class="xbtn" onclick="openSermonModal(${s.id})">📖 Ler</button>
+      <button class="xbtn" onclick="shareSermon(${s.id})">📤 Partilhar</button>
+    </div>
+    <span class="cmt-count" id="cc-${s.id}">💬 ${s.comments}</span>
+  </div>`;
+  setTimeout(()=>{const w=document.getElementById('cw-'+s.id);if(w)buildMiniWF(w);},50);
+  return div;
+}
+
+// =====================================================
+// THEOLOGY
+// =====================================================
+function renderTheology(){
+  const g=document.getElementById('theoGrid');
+  g.innerHTML='';
+  theoCards.forEach((c,i)=>{
+    const div=document.createElement('div');
+    div.className='theo-card';
+    div.innerHTML=`
+    <span class="theo-icon">${c.icon}</span>
+    <div class="theo-title">${c.title}</div>
+    <div class="theo-text">${c.text}</div>
+    <div class="theo-fact">💡 ${c.fact}</div>
+    ${c.detail?`<button class="theo-expand" onclick="toggleTheo(${i})">+ Ver Análise Completa</button>
+    <div class="theo-detail" id="td-${i}"><div class="theo-detail-inner">${c.detail}</div></div>`:''}`;
+    g.appendChild(div);
+  });
+}
+
+function toggleTheo(i){
+  const el=document.getElementById('td-'+i);
+  el.classList.toggle('open');
+  const btn=el.previousElementSibling;
+  btn.textContent=el.classList.contains('open')?'− Recolher':'+ Ver Análise Completa';
+}
+
+// =====================================================
+// LIFE BLOCKS
+// =====================================================
+function renderLifeBlocks(){
+  const c=document.getElementById('lifeBlocksContainer');
+  c.innerHTML='';
+  lifeBlocks.forEach(b=>{
+    const div=document.createElement('div');
+    div.className='feature-block';
+    div.innerHTML=`<div class="feature-number">${b.num}</div>
+    <div class="feature-title">${b.title}</div>
+    <div class="feature-text">${b.text}</div>`;
+    c.appendChild(div);
+  });
+}
+
+// =====================================================
+// YOUTH
+// =====================================================
+function renderYouth(){
+  const g=document.getElementById('youthGrid');
+  g.innerHTML='';
+  youthCards.forEach(c=>{
+    const div=document.createElement('div');
+    div.className='youth-card';
+    div.innerHTML=`<span class="youth-emoji">${c.emoji}</span>
+    <div class="youth-title">${c.title}</div>
+    <div class="youth-text">${c.text}</div>`;
+    g.appendChild(div);
+  });
+}
+
+// =====================================================
+// RELIGIONS
+// =====================================================
+function renderReligions(){
+  const g=document.getElementById('relGrid');
+  g.innerHTML='';
+  religions.forEach(r=>{
+    const div=document.createElement('div');
+    div.className='rel-card';
+    div.innerHTML=`<span class="rel-icon">${r.icon}</span>
+    <div class="rel-name">${r.name}</div>
+    <div class="rel-text">${r.text}</div>
+    <div class="rel-bridge">🤝 ${r.bridge}</div>`;
+    g.appendChild(div);
+  });
+}
+
+// =====================================================
+// BIBLE BOOKS
+// =====================================================
+function renderBooks(){
+  const g=document.getElementById('booksGrid');
+  g.innerHTML='';
+  bibleBooks.forEach(b=>{
+    const div=document.createElement('div');
+    div.className='book-card';
+    div.innerHTML=`<span class="book-abbr">${b.a}</span>
+    <div class="book-name">${b.n}</div>
+    <div class="book-testament">${b.t}</div>`;
+    div.onclick=()=>showToast(`📖 ${b.n} — Partilhado! | Shared!`);
+    g.appendChild(div);
+  });
+}
+
+// =====================================================
+// SCHEDULE
+// =====================================================
+function renderSchedule(){
+  const tb=document.getElementById('schedBody');
+  tb.innerHTML='';
+  schedule.forEach(s=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=`
+    <td style="color:var(--gold);font-weight:700;">${s.t}</td>
+    <td>${s.title}</td>
+    <td style="color:var(--text2);">${s.speaker}</td>
+    <td style="color:var(--text3);">${s.lang}</td>
+    <td><span class="badge ${s.period==='day'?'badge-day':'badge-night'}">${s.period==='day'?'☀️ Dia':'🌙 Noite'}</span></td>`;
+    tb.appendChild(tr);
+  });
+}
+
+// =====================================================
+// COMMENTS
+// =====================================================
+function renderComments(){
+  const list=document.getElementById('cmtsList');
+  list.innerHTML='';
+  comments.slice(0,20).forEach((c,i)=>{
+    const div=document.createElement('div');
+    div.className='cmt-item';
+    div.innerHTML=`
+    <div class="cmt-head">
+      <div>
+        <span class="cmt-name">✞ ${c.name}</span>
+        <span class="cmt-lang" style="margin-left:0.5rem;">(${c.lang})</span>
+      </div>
+      <button class="like-btn" onclick="likeComment(${i})">♥ ${c.likes||0}</button>
+    </div>
+    <div class="cmt-text">${c.text}</div>
+    <div class="cmt-time">🕐 ${c.time}</div>`;
+    list.appendChild(div);
+  });
+}
+
+function likeComment(i){comments[i].likes=(comments[i].likes||0)+1;renderComments();}
+
+function postComment(){
+  const name=document.getElementById('cmtName').value.trim();
+  const text=document.getElementById('cmtText').value.trim();
+  const langSel=document.getElementById('cmtLang');
+  if(!text){showToast('⚠️ Escreve o teu comentário primeiro!');return;}
+  const n=new Date();
+  comments.unshift({
+    name:name||'Anónimo',
+    lang:langSel.options[langSel.selectedIndex]?.text||'Português',
+    text,
+    time:`Hoje — ${String(n.getHours()).padStart(2,'0')}:${String(n.getMinutes()).padStart(2,'0')}`,
+    likes:0
+  });
+  document.getElementById('cmtName').value='';
+  document.getElementById('cmtText').value='';
+  renderComments();
+  showToast('✞ Comentário publicado! | Comment posted!');
+}
+
+// =====================================================
+// LANG MODAL
+// =====================================================
+function buildLangGrid(){
+  const g=document.getElementById('langGrid');
+  g.innerHTML='';
+  Object.entries(LANGS).forEach(([code,L])=>{
+    const btn=document.createElement('button');
+    btn.className='lang-opt'+(code===curLang?' sel':'');
+    btn.setAttribute('data-lang',code);
+    btn.innerHTML=`<span class="flag">${L.flag}</span><span class="lname">${L.name}</span>`;
+    btn.onclick=()=>{applyLang(code);closeLangModal();showToast(`✞ ${L.name} — God's Word`);};
+    g.appendChild(btn);
+  });
+}
+
+function buildHeroLangs(){
+  const c=document.getElementById('heroLangs');
+  c.innerHTML='';
+  Object.entries(LANGS).forEach(([code,L])=>{
+    const btn=document.createElement('button');
+    btn.className='lang-flag-btn'+(code===curLang?' active':'');
+    btn.setAttribute('data-lang',code);
+    btn.textContent=L.flag+' '+L.name;
+    btn.onclick=()=>{applyLang(code);showToast(`✞ ${L.name}`);};
+    c.appendChild(btn);
+  });
+}
+
+function buildLangSelect(){
+  const sel=document.getElementById('cmtLang');
+  sel.innerHTML='';
+  Object.entries(LANGS).forEach(([code,L])=>{
+    const opt=document.createElement('option');
+    opt.value=code;opt.textContent=L.flag+' '+L.name;
+    sel.appendChild(opt);
+  });
+}
+
+function openLangModal(){buildLangGrid();document.getElementById('langModal').classList.add('on');}
+function closeLangModal(){document.getElementById('langModal').classList.remove('on');}
+function closeLangOnBg(e){if(e.target===document.getElementById('langModal'))closeLangModal();}
+
+// =====================================================
+// SERMON MODAL
+// =====================================================
+function openSermonModal(id){
+  const s=sermons.find(x=>x.id===id);if(!s)return;
+  curModalSermon=s;
+  document.getElementById('smMeta').textContent=`${s.period==='day'?'☀️':'🌙'} ${s.time} — ${s.book}`;
+  document.getElementById('smTitle').textContent=s.title;
+  document.getElementById('smBody').innerHTML=`
+  <blockquote style="border-left:3px solid rgba(232,169,48,0.5);padding:1rem 1.5rem;background:rgba(232,169,48,0.04);margin-bottom:1.5rem;font-style:italic;color:var(--ivory2);line-height:1.8;">
+  ${s.verse}</blockquote>${s.full}`;
+  document.getElementById('sermonModal').classList.add('on');
+}
+
+function closeSermonModal(e){
+  if(e&&e.type==='click'&&e.target.className!=='modal-overlay'&&!e.currentTarget.classList?.contains('modal-close')){}
+  document.getElementById('sermonModal').classList.remove('on');
+}
+
+function shareCurrentSermon(){if(curModalSermon)shareSermon(curModalSermon.id);}
+
+// =====================================================
+// SHARE
+// =====================================================
+function shareSermon(id){
+  const s=sermons.find(x=>x.id===id);
+  const msg=`✞ ${s.title}\n📖 ${s.book}\n${s.verse}\n\n🌍 Gloria Dei — A Palavra de Deus para o Mundo\n🔗 gloriaDei.app`;
+  if(navigator.clipboard)navigator.clipboard.writeText(msg).catch(()=>{});
+  showToast('✞ Pregação copiada e partilhada! | Sermon shared!');
+}
+
+// =====================================================
+// TOAST
+// =====================================================
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('on');
+  clearTimeout(t._tid);
+  t._tid=setTimeout(()=>t.classList.remove('on'),3500);
+}
+
+// =====================================================
+// ESC KEY
+// =====================================================
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    document.getElementById('sermonModal').classList.remove('on');
+    document.getElementById('langModal').classList.remove('on');
+  }
+});
+
+document.getElementById('sermonModal').addEventListener('click',e=>{
+  if(e.target===document.getElementById('sermonModal'))closeSermonModal();
+});
+
+// =====================================================
+// INIT
+// =====================================================
+function init(){
+  initCosmos();
+  buildMainWF();
+  renderSermons();
+  renderTheology();
+  renderLifeBlocks();
+  renderYouth();
+  renderReligions();
+  renderBooks();
+  renderSchedule();
+  renderComments();
+  buildHeroLangs();
+  buildLangSelect();
+  applyLang('pt');
+  updateClock();
+  setInterval(updateClock,1000);
+}
+
+window.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
